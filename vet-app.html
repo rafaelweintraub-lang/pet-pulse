@@ -1,0 +1,2297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Pet Pulse Vet — Portal</title>
+<link rel="icon" type="image/png" href="assets/logo-favicon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap"/>
+<style>
+:root {
+  --vp-navy-900:  #0a2340;
+  --vp-navy-700:  #0f2f52;
+  --vp-navy-500:  #24507a;
+  --vp-teal:      #1f8f9e;
+  --vp-teal-soft: #e4f3f4;
+  --vp-white:     #ffffff;
+  --vp-ice:       #f4f7f9;
+  --vp-ice-2:     #eaeff2;
+  --vp-line:      #dde4e9;
+  --vp-ink:       #182430;
+  --vp-muted:     #5b6b78;
+  --vp-good:      #2f9e6a;
+  --vp-good-soft: #e6f5ee;
+  --vp-warn:      #c98a26;
+  --vp-warn-soft: #fbf1de;
+  --vp-bad:       #c14545;
+  --vp-bad-soft:  #fbe9e9;
+  --f-vp: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vp-r-sm: 6px; --vp-r-md: 10px; --vp-r-lg: 16px; --vp-r-pill: 999px;
+  --vp-sh-sm: 0 1px 2px rgba(10,35,64,.06), 0 1px 4px -1px rgba(10,35,64,.06);
+  --vp-sh-md: 0 8px 24px -12px rgba(10,35,64,.18);
+  --vp-sidebar-w: 232px;
+  --vp-topbar-h: 60px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  background:var(--vp-ice);
+  color:var(--vp-ink);
+  font-family:var(--f-vp);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,h4{font-family:var(--f-vp);font-weight:600;color:var(--vp-ink);}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit;}
+input,select{font-family:inherit;font-size:inherit;color:inherit;}
+::selection{background:rgba(31,143,158,.22);}
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [role="switch"]:focus-visible{
+  outline:2px solid var(--vp-teal, #1f8f9e);outline-offset:2px;
+}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--vp-line);border-radius:99px;}
+
+/* ================================================================
+   SHELL
+   ================================================================ */
+.vp-shell{
+  display:grid;
+  grid-template-columns: var(--vp-sidebar-w) 1fr;
+  grid-template-rows: var(--vp-topbar-h) 1fr;
+  grid-template-areas: "sidebar topbar" "sidebar main";
+  min-height:100dvh;
+}
+@media (max-width: 860px){
+  .vp-shell{ grid-template-columns: 76px 1fr; }
+  .vp-sidebar-brand-text, .vp-nav-item span, .vp-nav-footer span{ display:none; }
+  .vp-sidebar-badge{ display:none; }
+}
+@media (max-width: 600px){
+  .vp-topbar, .vp-main{ min-width:0; }
+  .vp-topbar{ flex-wrap:wrap; row-gap:2px; padding:6px 14px; height:auto; min-height:var(--vp-topbar-h); }
+  .vp-topbar-user span{ display:none; }
+  .vp-page{ padding:20px 14px 32px; }
+}
+.vp-sidebar{
+  grid-area: sidebar;
+  background: var(--vp-navy-900);
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+  height:100dvh;
+  overflow-y:auto;
+  z-index:50;
+}
+.vp-sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:20px 18px 16px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.vp-sidebar-brand img{height:20px;}
+.vp-sidebar-badge{
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.09em;
+  color:var(--vp-navy-900);
+  background:var(--vp-teal);
+  padding:2px 6px;
+  border-radius:4px;
+}
+.vp-nav{
+  flex:1;
+  padding:14px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.vp-nav-item{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:10px 12px;
+  border-radius:var(--vp-r-md);
+  color:rgba(255,255,255,.62);
+  font-size:13.5px;
+  font-weight:500;
+  transition:background .15s ease, color .15s ease;
+}
+.vp-nav-item svg{width:18px;height:18px;flex-shrink:0;}
+.vp-nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);}
+.vp-nav-item.active{background:var(--vp-teal);color:var(--vp-navy-900);font-weight:600;}
+.vp-nav-footer{
+  padding:12px 10px 16px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.vp-nav-footer .vp-nav-item{color:rgba(255,255,255,.5);}
+.vp-nav-footer .vp-nav-item:hover{color:rgba(255,255,255,.85);}
+
+.vp-topbar{
+  grid-area: topbar;
+  background:var(--vp-white);
+  border-bottom:1px solid var(--vp-line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+}
+.vp-topbar-title{font-size:16px;font-weight:600;}
+.vp-topbar-user{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--vp-muted);}
+.vp-topbar-user strong{color:var(--vp-ink);font-weight:600;}
+.vp-topbar-avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--vp-navy-700);color:var(--vp-white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:600;
+}
+
+.vp-main{ grid-area: main; overflow-y:auto; }
+.vp-page{ max-width:1180px; margin:0 auto; padding:26px 24px 40px; display:flex; flex-direction:column; gap:20px; }
+.vp-page-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.vp-page-header h1{font-size:21px;}
+.vp-page-header p{color:var(--vp-muted);font-size:13.5px;margin-top:2px;}
+
+/* ================================================================
+   PRIMITIVES
+   ================================================================ */
+.vp-grid{display:grid;gap:16px;grid-template-columns:repeat(1,1fr);}
+.vp-grid.cols-2{grid-template-columns:repeat(2,1fr);}
+.vp-grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.vp-grid.cols-4{grid-template-columns:repeat(4,1fr);}
+@media (max-width: 900px){ .vp-grid.cols-2,.vp-grid.cols-3,.vp-grid.cols-4{grid-template-columns:repeat(2,1fr);} }
+@media (max-width: 600px){ .vp-grid.cols-2,.vp-grid.cols-3,.vp-grid.cols-4{grid-template-columns:1fr;} }
+
+.vp-card{
+  background:var(--vp-white);
+  border:1px solid var(--vp-line);
+  border-radius:var(--vp-r-lg);
+  padding:18px 20px;
+  box-shadow:var(--vp-sh-sm);
+}
+.vp-card-title{font-size:13px;font-weight:600;color:var(--vp-muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px;}
+
+.vp-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.vp-table th{
+  text-align:left;font-size:11.5px;font-weight:600;color:var(--vp-muted);
+  text-transform:uppercase;letter-spacing:.04em;
+  padding:0 14px 10px;border-bottom:1px solid var(--vp-line);
+}
+.vp-table td{padding:13px 14px;border-bottom:1px solid var(--vp-ice-2);vertical-align:middle;}
+.vp-table tr:last-child td{border-bottom:none;}
+.vp-table tr:hover td{background:var(--vp-ice);}
+
+.vp-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:var(--vp-r-pill);
+  font-size:11.5px;font-weight:600;white-space:nowrap;
+}
+.vp-chip.status-active{background:var(--vp-teal-soft);color:var(--vp-teal);}
+.vp-chip.status-expiring{background:var(--vp-warn-soft);color:var(--vp-warn);}
+.vp-chip.status-expired,.vp-chip.status-revoked{background:var(--vp-bad-soft);color:var(--vp-bad);}
+.vp-chip.status-attention{background:var(--vp-bad-soft);color:var(--vp-bad);}
+.vp-chip.status-observation{background:var(--vp-warn-soft);color:var(--vp-warn);}
+.vp-chip.status-info{background:var(--vp-ice-2);color:var(--vp-muted);}
+
+.vp-btn{
+  display:inline-flex;align-items:center;gap:7px;justify-content:center;
+  padding:9px 16px;border-radius:var(--vp-r-md);
+  font-size:13px;font-weight:600;
+  background:var(--vp-ice-2);color:var(--vp-ink);
+  transition:background .15s ease;
+}
+.vp-btn svg{width:15px;height:15px;}
+.vp-btn:hover{background:var(--vp-line);}
+.vp-btn.primary{background:var(--vp-navy-700);color:var(--vp-white);}
+.vp-btn.primary:hover{background:var(--vp-navy-500);}
+.vp-btn.ghost{background:transparent;border:1px solid var(--vp-line);}
+.vp-btn.ghost:hover{background:var(--vp-ice);}
+.vp-btn.danger{background:var(--vp-bad-soft);color:var(--vp-bad);}
+.vp-btn.danger:hover{background:#f6d4d4;}
+.vp-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+.vp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--vp-line);}
+.vp-tab{padding:10px 4px;margin-right:20px;font-size:13.5px;font-weight:600;color:var(--vp-muted);border-bottom:2px solid transparent;}
+.vp-tab.active{color:var(--vp-navy-700);border-bottom-color:var(--vp-teal);}
+.vp-tab:hover{color:var(--vp-ink);}
+
+.vp-empty{padding:28px 10px;text-align:center;color:var(--vp-muted);font-size:13.5px;}
+
+.vp-disclaimer{
+  margin-top:6px;padding:12px 16px;border-radius:var(--vp-r-md);
+  background:var(--vp-ice-2);border:1px solid var(--vp-line);
+  color:var(--vp-muted);font-size:11.5px;line-height:1.6;
+}
+.vp-disclaimer strong{color:var(--vp-muted);font-weight:600;}
+
+.vp-search{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border:1px solid var(--vp-line);border-radius:var(--vp-r-md);
+  background:var(--vp-white);min-width:220px;
+}
+.vp-search svg{width:15px;height:15px;color:var(--vp-muted);flex-shrink:0;}
+.vp-search input{border:none;outline:none;width:100%;background:transparent;}
+.vp-select{
+  padding:8px 12px;border:1px solid var(--vp-line);border-radius:var(--vp-r-md);
+  background:var(--vp-white);font-size:13px;
+}
+
+.vp-modal-overlay{
+  position:fixed;inset:0;background:rgba(10,20,35,.45);
+  display:flex;align-items:center;justify-content:center;z-index:200;
+  padding:20px;
+}
+.vp-modal{
+  background:var(--vp-white);border-radius:var(--vp-r-lg);
+  width:100%;max-width:480px;max-height:88vh;overflow-y:auto;
+  box-shadow:var(--vp-sh-md);
+}
+.vp-modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;border-bottom:1px solid var(--vp-line);
+}
+.vp-modal-header h3{font-size:15.5px;}
+.vp-modal-close{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+/* ================================================================
+   MODO APRESENTAÇÃO
+   ================================================================ */
+.demo-bar-wrap{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:400;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+}
+.demo-bar{
+  pointer-events:all;
+  width:100%;
+  max-width:960px;
+  margin:8px 12px 0;
+  background:var(--vp-navy-900);
+  color:#fff;
+  border-radius:var(--vp-r-lg);
+  box-shadow:var(--vp-sh-md);
+  padding:10px 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.demo-bar-info{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:200px;}
+.demo-bar-badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--vp-teal);color:var(--vp-navy-900);padding:3px 8px;border-radius:var(--vp-r-pill);
+  flex-shrink:0;
+}
+.demo-bar-step{font-size:12px;color:rgba(255,255,255,.65);flex-shrink:0;}
+.demo-bar-narration{font-size:13px;color:#fff;}
+.demo-bar-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.demo-bar-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.demo-bar-btn{
+  font-size:12.5px;font-weight:600;color:#fff;
+  background:rgba(255,255,255,.08);border-radius:var(--vp-r-sm);padding:7px 11px;
+  transition:background .15s ease;
+}
+.demo-bar-btn:hover:not(:disabled){background:rgba(255,255,255,.16);}
+.demo-bar-btn:disabled{opacity:.35;cursor:default;}
+.demo-bar-btn.primary{background:var(--vp-teal);color:var(--vp-navy-900);}
+.demo-bar-btn.primary:hover:not(:disabled){background:#2aa9b9;}
+.demo-picker-chip{
+  font-size:12.5px;font-weight:600;color:#fff;
+  background:rgba(255,255,255,.08);border-radius:var(--vp-r-pill);padding:7px 13px;
+  transition:background .15s ease;
+}
+.demo-picker-chip:hover{background:rgba(255,255,255,.16);}
+.demo-picker-chip.recommended{background:var(--vp-teal);color:var(--vp-navy-900);}
+.demo-bar-close{
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.65);flex-shrink:0;
+}
+.demo-bar-close:hover{background:rgba(255,255,255,.1);color:#fff;}
+.demo-bar-close svg{width:15px;height:15px;}
+.demo-launcher-btn{
+  display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  color:var(--vp-teal);background:var(--vp-teal-soft);border-radius:var(--vp-r-pill);
+  padding:7px 12px;transition:opacity .15s ease;
+}
+.demo-launcher-btn:hover{opacity:.8;}
+.demo-launcher-btn svg{width:14px;height:14px;}
+.demo-reset-btn{
+  font-size:11.5px;color:rgba(255,255,255,.5);padding:8px 12px;text-align:left;
+}
+.demo-reset-btn:hover{color:#fff;}
+.vp-modal-close:hover{background:var(--vp-ice-2);}
+.vp-modal-close svg{width:16px;height:16px;}
+.vp-modal-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+
+.vp-timeline{display:flex;flex-direction:column;}
+.vp-timeline-item{
+  display:flex;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--vp-ice-2);
+}
+.vp-timeline-item:last-child{border-bottom:none;}
+.vp-timeline-icon{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--vp-ice-2);color:var(--vp-navy-700);
+}
+.vp-timeline-icon svg{width:15px;height:15px;}
+.vp-timeline-time{font-size:11.5px;color:var(--vp-muted);margin-top:2px;}
+
+@media print{
+  .vp-sidebar,.vp-topbar,.vp-nav,.no-print{display:none !important;}
+  .vp-shell{display:block;}
+  .vp-main{overflow:visible;}
+  .vp-page{max-width:none;padding:0;}
+  body{background:#fff;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="js-app/state.js"></script>
+<script src="js-app/demo.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+// ================================================================
+// DATE / FORMAT HELPERS — copied from tutor-app.html so values match
+// ================================================================
+function mulberry32(seed) {
+  return function () {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const HEALTH_METRIC_DECIMALS = { sleep: 1, activity: 0, heartRate: 0, temperature: 1, behavior: 0, rest: 0 };
+
+function generateHealthHistory(anchors) {
+  const rand = mulberry32(42);
+  const days = 30;
+  const today = new Date();
+  const amps = { sleep: 1.8, activity: 25, heartRate: 8, temperature: 0.4, behavior: 20, rest: 30 };
+  const history = {};
+  Object.keys(anchors).forEach(key => {
+    const anchor = anchors[key];
+    const amp = amps[key];
+    const decimals = HEALTH_METRIC_DECIMALS[key];
+    const series = [];
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date(today);
+      date.setDate(date.getDate() - i);
+      let value;
+      if (i === 0) {
+        value = anchor;
+      } else {
+        const wave = Math.sin(i / 4.2) * 0.5;
+        const noise = (rand() - 0.5) * 2;
+        const raw = anchor + (wave + noise * 0.6) * (amp / 3);
+        value = decimals > 0 ? +raw.toFixed(decimals) : Math.round(raw);
+      }
+      series.push({ date: date.toISOString().slice(0, 10), value: Math.max(0, value) });
+    }
+    history[key] = series;
+  });
+  return history;
+}
+
+function getBehaviorLabel(score) {
+  if (score >= 70) return "Calmo";
+  if (score >= 40) return "Normal";
+  return "Agitado";
+}
+
+function daysAgoISO(days, hour = 9, minute = 0) {
+  const d = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  d.setHours(hour, minute, 0, 0);
+  return d.toISOString();
+}
+
+function daysFromNowISO(days, hour = 9, minute = 0) {
+  const d = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+  d.setHours(hour, minute, 0, 0);
+  return d.toISOString();
+}
+
+function dateKey(isoString) { return isoString.slice(0, 10); }
+
+function formatRelativeTime(isoString) {
+  const diffMs = Date.now() - new Date(isoString).getTime();
+  const diffMin = Math.max(0, Math.round(diffMs / 60000));
+  if (diffMin < 1) return "agora mesmo";
+  if (diffMin < 60) return `há ${diffMin} min`;
+  const diffH = Math.round(diffMin / 60);
+  if (diffH < 24) return `há ${diffH}h`;
+  const diffD = Math.round(diffH / 24);
+  return `há ${diffD} dia${diffD > 1 ? "s" : ""}`;
+}
+
+function formatFutureRelativeTime(isoString) {
+  const diffMs = new Date(isoString).getTime() - Date.now();
+  const diffMin = Math.max(0, Math.round(diffMs / 60000));
+  if (diffMin < 1) return "agora mesmo";
+  if (diffMin < 60) return `em ${diffMin} min`;
+  const diffH = Math.round(diffMin / 60);
+  if (diffH < 24) return `em ${diffH}h`;
+  const diffD = Math.round(diffH / 24);
+  return `em ${diffD} dia${diffD > 1 ? "s" : ""}`;
+}
+
+function formatDate(isoString) {
+  return new Date(isoString).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+
+// ================================================================
+// GRANT / PATIENT HELPERS
+// ================================================================
+function getGrantDisplayStatus(grant) {
+  if (grant.status === "revoked") return "revoked";
+  const msLeft = new Date(grant.expiresAt).getTime() - Date.now();
+  if (msLeft <= 0) return "expired";
+  if (msLeft <= 3 * 24 * 60 * 60 * 1000) return "expiring";
+  return "active";
+}
+
+const GRANT_STATUS_LABELS = {
+  active: "Ativo", expiring: "Expirando", expired: "Expirado", revoked: "Revogado",
+};
+
+function isGrantBlocked(grant) {
+  const status = getGrantDisplayStatus(grant);
+  return status === "expired" || status === "revoked";
+}
+
+// Fase 4B-1 — visibilidade de healthAlerts no portal depende de um grant
+// que esteja ativo, não expirado/revogado, e cujo escopo inclua "alerts"
+// (id real do VET_DATA_TYPES/VET_DATA_TYPE_IDS — não é um nome inventado).
+function hasActiveAlertsAccess(grant) {
+  return Boolean(grant) && !isGrantBlocked(grant) && Array.isArray(grant.dataTypes) && grant.dataTypes.includes("alerts");
+}
+
+function getPatientRows(state) {
+  return state.vetShare.grants.map(grant => {
+    const vet = state.vetShare.vets.find(v => v.id === grant.vetId);
+    const lastAlert = hasActiveAlertsAccess(grant) ? (state.healthAlerts[0] || null) : null;
+    return {
+      patientKey: grant.id,
+      grant, vet,
+      pet: state.pet,
+      tutorName: state.tutorName,
+      status: getGrantDisplayStatus(grant),
+      lastAlert,
+    };
+  });
+}
+
+function getPatientRow(state, patientKey) {
+  return getPatientRows(state).find(r => r.patientKey === patientKey) || null;
+}
+
+// ================================================================
+// FASE 2 — adapters entre o estado local do portal e o pp_shared_v1
+// Fronteira única de conversão: nenhum outro handler deve montar ou
+// desmontar o schema canônico diretamente.
+// ================================================================
+function sharedVetsToLocal(sharedVets) {
+  return sharedVets.map(v => ({ id: v.id, name: v.name, clinic: v.clinic, credential: v.crmv, specialty: v.specialty }));
+}
+
+function sharedGrantToVetLocal(sharedGrant) {
+  return {
+    id: sharedGrant.id,
+    vetId: sharedGrant.vetId,
+    dataTypes: sharedGrant.scopes,
+    dataWindow: sharedGrant.dataWindow.id,
+    accessDurationDays: sharedGrant.accessDuration.days,
+    createdAt: sharedGrant.createdAt,
+    expiresAt: sharedGrant.expiresAt,
+    status: sharedGrant.status,
+    renewalRequestedAt: sharedGrant.renewalRequestedAt,
+  };
+}
+
+function sharedReportToVetLocal(sharedReport, sharedGrants) {
+  const grant = sharedGrants.find(g => g.id === sharedReport.grantId);
+  return {
+    id: sharedReport.id,
+    grantId: sharedReport.grantId,
+    vetId: grant ? grant.vetId : null,
+    dataWindow: sharedReport.dataWindow.id,
+    // Congelado no momento da criação do relatório — nunca deriva do
+    // grant atual, senão editar permissões alteraria retroativamente
+    // relatórios já gerados.
+    dataTypes: sharedReport.scopes,
+    generatedAt: sharedReport.createdAt,
+    snapshot: {
+      ...sharedReport.metrics,
+      alerts: sharedReport.alerts,
+      checkIns: sharedReport.checkIns,
+      bodyAnalyses: sharedReport.bodyAnalyses,
+    },
+    // Fase 3C-1 — ciclo de revisão. reviewStatus/reviewedAt/tutorVisibleMessage
+    // vivem em pp_shared_v1 (Report). Nunca inclua aqui vetNotes ou
+    // internalReportObservations — essas só existem em pp_vet_private_v1.
+    reviewStatus: sharedReport.reviewStatus,
+    reviewedAt: sharedReport.reviewedAt,
+    tutorVisibleMessage: sharedReport.tutorVisibleMessage,
+  };
+}
+
+function sharedHistoryToLocal(entry) {
+  return { id: entry.id, action: entry.action, grantId: entry.grantId, timestamp: entry.timestamp, summary: entry.summary };
+}
+
+// pp_vet_private_v1: privateVet.getNotes() usa "grantId" — a UI local
+// (PatientNotesTab, filtro por patientKey) já falava "patientKey" desde
+// antes de existir privateVet; mantém o nome local para não precisar
+// mexer na UI, só o adapter muda.
+function privateNoteToVetLocal(note) {
+  return { id: note.id, patientKey: note.grantId, text: note.text, createdAt: note.createdAt, updatedAt: note.updatedAt };
+}
+
+// pp_vet_private_v1: internalReportObservations não têm "id" próprio —
+// a chave natural é reportId (setReportObservation é upsert único por
+// relatório). Mescla local/shared por reportId em vez de reutilizar
+// mergeLocalWithShared (que espera ".id").
+function mergeObservationsByReportId(localList, sharedList) {
+  const sharedReportIds = new Set(sharedList.map(o => o.reportId));
+  const localOnly = localList.filter(o => !sharedReportIds.has(o.reportId));
+  return sharedList.concat(localOnly);
+}
+
+// Une o array local (pode ter itens só locais, ex.: demo) com o array
+// vindo do estado compartilhado, sem concatenar às cegas: o shared
+// sempre vence para ids em comum; ids só-locais são preservados.
+function mergeLocalWithShared(localList, sharedMapped) {
+  const sharedIds = new Set(sharedMapped.map(x => x.id));
+  const localOnly = localList.filter(x => !sharedIds.has(x.id));
+  return sharedMapped.concat(localOnly);
+}
+
+// healthAlerts não usa mergeLocalWithShared genérico: itens locais sem par
+// no shared (ex.: ha3, que só existe no INITIAL_STATE de fallback) devem
+// sumir ao hidratar. Só sobrevive o que for explicitamente do Modo
+// Apresentação (id "demo-*"), ex.: demo-ha-sono.
+function mergeHealthAlertsWithShared(localList, sharedMapped) {
+  const sharedIds = new Set(sharedMapped.map(x => x.id));
+  const localDemoOnly = localList.filter(x => !sharedIds.has(x.id) && (x.id.startsWith("demo-") || x.isDemo === true));
+  return sharedMapped.concat(localDemoOnly);
+}
+
+// ================================================================
+// CENTRAL STATE (single source of truth for this portal)
+// ================================================================
+const HEALTH_HISTORY = generateHealthHistory({ sleep: 11.4, activity: 43, heartRate: 88, temperature: 38.4, behavior: 78, rest: 96 });
+
+const HEALTH_ALERTS_SEED = [
+  {
+    id: "ha1", petId: "p1", severity: "attention", metricKey: "activity",
+    title: "Atividade bem abaixo do padrão",
+    reason: "Atividade física 38% abaixo da média dos últimos 7 dias.",
+    comparison: { current: 43, baseline: 69, unit: "min" },
+    recommendation: "Observe o comportamento do Max nos próximos dias. Se persistir, procure orientação veterinária.",
+    createdAt: "2026-07-16T09:00:00Z", acknowledgedByTutorAt: null, reviewedByVetAt: null,
+  },
+  {
+    id: "ha2", petId: "p1", severity: "observation", metricKey: "sleep",
+    title: "Sono acima da média",
+    reason: "Max dormiu 25% a mais que o padrão nos últimos 7 dias.",
+    comparison: { current: 11.4, baseline: 9.1, unit: "h" },
+    recommendation: "Aumento pontual de sono costuma ser normal. Se persistir por mais alguns dias, vale mencionar ao veterinário.",
+    createdAt: "2026-07-15T21:00:00Z", acknowledgedByTutorAt: null, reviewedByVetAt: null,
+  },
+  {
+    id: "ha3", petId: "p1", severity: "info", metricKey: "heartRate",
+    title: "Batimento cardíaco estável",
+    reason: "Frequência cardíaca dentro da faixa esperada para a raça e idade do Max.",
+    comparison: { current: 88, baseline: 90, unit: "bpm" },
+    recommendation: "Nenhuma ação necessária — apenas para acompanhamento.",
+    createdAt: "2026-07-14T08:00:00Z", acknowledgedByTutorAt: null, reviewedByVetAt: null,
+  },
+];
+
+// Fase 4B-1 — adapter único entre o healthAlert canônico (pp_shared_v1) e o
+// shape local do portal. isAcknowledged é só compatibilidade para a UI
+// existente (AlertRow, Dashboard, GlobalAlertsPage) e significa
+// exclusivamente revisão veterinária — nunca acompanhamento do tutor.
+function sharedHealthAlertToVetLocal(alert) {
+  return {
+    ...alert,
+    isAcknowledged: Boolean(alert.reviewedByVetAt),
+    acknowledgedByTutorAt: alert.acknowledgedByTutorAt,
+    reviewedByVetAt: alert.reviewedByVetAt,
+  };
+}
+
+const CHECK_INS_SEED = [
+  { id: "ci1", place: "Parque Ibirapuera", momentType: "passeio", mood: "calmo", note: "Passeio de rotina, bom ritmo.", createdAt: daysAgoISO(0, 9, 30) },
+  { id: "ci2", place: "casa", momentType: "descanso", mood: "tranquilo", note: "", createdAt: daysAgoISO(1, 20, 0) },
+];
+
+const ROUTINE_SEED = [
+  { id: "r1", label: "Passeio matinal", meta: "07:30 · 20 min", done: true, icon: "paw" },
+  { id: "r2", label: "Alimentação", meta: "08:00 · Ração premium", done: true, icon: "food" },
+  { id: "r3", label: "Passeio vespertino", meta: "17:00 · Previsto", done: false, icon: "paw" },
+];
+
+const VET_SEED_DEFS = [
+  { id: "vet-marina", name: "Dra. Marina", clinic: "Clínica VetSafe", credential: "CRMV-SP 34210", specialty: "Clínica geral" },
+  { id: "vet-almeida", name: "Dr. Almeida", clinic: "Consultório particular", credential: "CRMV-SP 18823", specialty: "Clínica geral" },
+];
+
+const REPORT_SG1_SNAPSHOT = {
+  healthSummary: { healthScore: 82, statusLabel: "Requer atenção" },
+  sleep: { hours: 11.4, trend: "up", changePct: 25 },
+  activity: { minutes: 43, trend: "down", changePct: -38 },
+  heartRate: { bpm: 88 },
+  temperature: { celsius: 38.4 },
+  alerts: [{ id: "ha1", title: "Atividade bem abaixo do padrão", severity: "attention", reason: "Atividade física 38% abaixo da média dos últimos 7 dias.", createdAt: daysAgoISO(2, 9) }],
+  routine: ROUTINE_SEED.map(r => ({ id: r.id, label: r.label, meta: r.meta, done: r.done })),
+  checkIns: CHECK_INS_SEED.map(c => ({ id: c.id, place: c.place, momentType: c.momentType, mood: c.mood, note: c.note, createdAt: c.createdAt })),
+  bodyAnalyses: [],
+};
+
+const REPORT_SG2_SNAPSHOT = {
+  healthSummary: { healthScore: 79, statusLabel: "Estável" },
+  checkIns: [
+    { id: "ci-seed-1", place: "parque", momentType: "passeio", mood: "feliz", note: "Passeio de rotina.", createdAt: daysAgoISO(41) },
+    { id: "ci-seed-2", place: "casa", momentType: "descanso", mood: "calmo", note: "", createdAt: daysAgoISO(45) },
+  ],
+};
+
+const INITIAL_STATE = {
+  vetUser: { id: "vet-marina", name: "Dra. Marina", clinicName: "Clínica VetSafe", crmv: "CRMV-SP 34210", email: "marina@vetsafe.demo" },
+  tutorName: "Helena",
+  pet: { id: "p1", name: "Max", species: "dog", breed: "Golden Retriever", ageYears: 4, hue: "cream", size: "grande", energyLevel: "média" },
+  health: {
+    healthScore: 82, heartRateBpm: 88, temperatureCelsius: 38.4, sleepHours: 11.4, activityMinutes: 43,
+    sleepTrend: "up", sleepChangePct: 25, activityTrend: "down", activityChangePct: -38,
+    restMinutes: 96, restTrend: "flat", restChangePct: 4,
+    behaviorScore: 78, behaviorTrend: "up", behaviorChangePct: 9,
+  },
+  healthHistory: HEALTH_HISTORY,
+  healthAlerts: HEALTH_ALERTS_SEED.map(sharedHealthAlertToVetLocal),
+  bodyAnalyses: [],
+  checkIns: CHECK_INS_SEED,
+  routine: ROUTINE_SEED,
+  vetShare: {
+    vets: VET_SEED_DEFS,
+    grants: [
+      {
+        id: "sg1", vetId: "vet-marina",
+        dataTypes: ["healthSummary", "sleep", "activity", "heartRate", "temperature", "alerts", "routine", "checkIns", "bodyAnalyses"],
+        dataWindow: "7d", accessDurationDays: 7,
+        createdAt: daysAgoISO(2), expiresAt: daysFromNowISO(5),
+        status: "active", reportId: "vr1", renewalRequestedAt: null,
+      },
+      {
+        id: "sg2", vetId: "vet-almeida",
+        dataTypes: ["healthSummary", "checkIns"],
+        dataWindow: "30d", accessDurationDays: 30,
+        createdAt: daysAgoISO(40), expiresAt: daysAgoISO(10),
+        status: "revoked", reportId: "vr2", renewalRequestedAt: null,
+      },
+    ],
+    reports: [
+      { id: "vr1", grantId: "sg1", vetId: "vet-marina", dataWindow: "7d", dataTypes: ["healthSummary","sleep","activity","heartRate","temperature","alerts","routine","checkIns","bodyAnalyses"], generatedAt: daysAgoISO(2), snapshot: REPORT_SG1_SNAPSHOT },
+      { id: "vr2", grantId: "sg2", vetId: "vet-almeida", dataWindow: "30d", dataTypes: ["healthSummary","checkIns"], generatedAt: daysAgoISO(40), snapshot: REPORT_SG2_SNAPSHOT },
+    ],
+    history: [
+      { id: "vh1", action: "created", grantId: "sg2", timestamp: daysAgoISO(40), summary: "Acesso criado para Dr. Almeida (30 dias)." },
+      { id: "vh2", action: "revoked", grantId: "sg2", timestamp: daysAgoISO(10), summary: "Acesso de Dr. Almeida revogado." },
+      { id: "vh3", action: "created", grantId: "sg1", timestamp: daysAgoISO(2), summary: "Acesso criado para Dra. Marina (7 dias)." },
+    ],
+  },
+  vetNotes: [],
+  internalReportObservations: [],
+};
+
+// ================================================================
+// ICONS
+// ================================================================
+const I = {
+  grid:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>,
+  users:       (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>,
+  bell:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>,
+  fileText:    (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>,
+  shield:      (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/></svg>,
+  settings:    (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 005.6 15a1.65 1.65 0 00-1.51-1H4a2 2 0 010-4h.09A1.65 1.65 0 005.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>,
+  swap:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>,
+  heart:       (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>,
+  moon:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>,
+  activity:    (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>,
+  thermometer: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/></svg>,
+  face:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="0.6" fill="currentColor"/><circle cx="15" cy="10" r="0.6" fill="currentColor"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/></svg>,
+  clock:       (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>,
+  trendUp:     (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>,
+  trendDown:   (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>,
+  check:       (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="20 6 9 17 4 12"/></svg>,
+  x:           (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>,
+  alert:       (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
+  chevron:     (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="9 18 15 12 9 6"/></svg>,
+  chevronLeft: (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="15 18 9 12 15 6"/></svg>,
+  search:      (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
+  filter:      (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>,
+  printer:     (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>,
+  download:    (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+  edit:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4z"/></svg>,
+  trash:       (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>,
+  lock:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>,
+  eye:         (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>,
+  plus:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" {...p}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+  calendar:    (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
+  pin:         (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>,
+  paw:         (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="6.5" cy="15.5" r="2.5"/><path d="M17.5 15.5c0 1.38-1.12 2.5-2.5 2.5h-6c-2.76 0-5 2.24-5 5"/><path d="M12 19.5c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z"/></svg>,
+  food:        (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>,
+  refresh:     (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>,
+  camera:      (p) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4 8a2 2 0 012-2h1.2l1-1.6A1 1 0 019 4h6a1 1 0 01.86.5L17 6h1a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>,
+};
+
+// ================================================================
+// NAV CONFIG
+// ================================================================
+const NAV_ITEMS = [
+  { id: "dashboard", label: "Dashboard",     icon: I.grid },
+  { id: "patients",  label: "Pacientes",     icon: I.users },
+  { id: "alerts",    label: "Alertas",       icon: I.bell },
+  { id: "reports",   label: "Relatórios",    icon: I.fileText },
+  { id: "access",    label: "Acessos",       icon: I.shield },
+  { id: "settings",  label: "Configurações", icon: I.settings },
+];
+
+// ================================================================
+// TOAST
+// ================================================================
+function useToast() {
+  const [toasts, setToasts] = useState([]);
+  function show(message) {
+    const id = Date.now() + Math.random();
+    setToasts(t => [...t, { id, message }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3500);
+  }
+  return { toasts, show };
+}
+
+function useDemo(host, ctx) {
+  const ctxRef = useRef(ctx);
+  ctxRef.current = ctx;
+  const controllerRef = useRef(null);
+  controllerRef.current = window.PetPulseDemo.mount(host, ctxRef.current);
+  const [demoState, setDemoState] = useState(() => controllerRef.current.getState());
+
+  useEffect(() => {
+    controllerRef.current.resumeIfPending();
+    setDemoState(controllerRef.current.getState());
+  }, []);
+
+  function wrap(fn) {
+    return (...args) => { fn(...args); setDemoState(controllerRef.current.getState()); };
+  }
+
+  return {
+    state: demoState,
+    start: wrap(k => controllerRef.current.start(k)),
+    next: wrap(() => controllerRef.current.next()),
+    prev: wrap(() => controllerRef.current.prev()),
+    skip: wrap(() => controllerRef.current.skip()),
+    restart: wrap(() => controllerRef.current.restart()),
+    pick: wrap(k => controllerRef.current.pick(k)),
+    exit: wrap(() => controllerRef.current.exit()),
+  };
+}
+
+function DemoBar({ demo }) {
+  if (!demo.state.active) return null;
+  const { scenarioLabel, stepIndex, total, step, isPicker, isFirst, isLast } = demo.state;
+  return (
+    <div className="demo-bar-wrap">
+      <div className="demo-bar">
+        <div className="demo-bar-info">
+          <span className="demo-bar-badge">Modo apresentação</span>
+          <span className="demo-bar-step">{scenarioLabel} · Passo {stepIndex + 1} de {total}</span>
+          <span className="demo-bar-narration">{step.narration}</span>
+        </div>
+        {isPicker ? (
+          <div className="demo-bar-picker">
+            {Object.keys(window.PetPulseDemo.SCENARIOS).map(key => (
+              <button
+                key={key}
+                className={`demo-picker-chip${key === "sono" ? " recommended" : ""}`}
+                onClick={() => demo.pick(key)}
+              >
+                {window.PetPulseDemo.SCENARIOS[key].label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="demo-bar-actions">
+            <button className="demo-bar-btn" onClick={demo.prev} disabled={isFirst}>Anterior</button>
+            <button className="demo-bar-btn" onClick={demo.skip} disabled={isLast || stepIndex + 2 >= total}>Pular etapa</button>
+            <button className="demo-bar-btn primary" onClick={demo.next} disabled={isLast}>Próximo</button>
+            <button className="demo-bar-btn" onClick={demo.restart}>Reiniciar demo</button>
+            <button className="demo-bar-close" onClick={demo.exit} aria-label="Sair do modo apresentação"><I.x/></button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function DemoLauncherButton({ demo }) {
+  if (demo.state.active) return null;
+  return (
+    <button className="demo-launcher-btn" onClick={() => demo.start("sono")} data-tooltip="Roteiro guiado para demonstração">
+      <I.eye/> Modo apresentação
+    </button>
+  );
+}
+
+function ResetDemoDataButton() {
+  return (
+    <button
+      className="demo-reset-btn"
+      onClick={() => {
+        if (window.PetPulseState) {
+          try { window.PetPulseState.resetState(); } catch (e) { console.warn("[PetPulse] Falha ao resetar estado compartilhado.", e); }
+        }
+        window.PetPulseDemo.clearProgress();
+        window.location.reload();
+      }}
+    >
+      Resetar dados de demonstração
+    </button>
+  );
+}
+
+function ToastStack({ toasts }) {
+  return (
+    <div role="status" aria-live="polite" style={{position:"fixed",bottom:20,left:"50%",transform:"translateX(-50%)",display:"flex",flexDirection:"column",gap:8,zIndex:300}}>
+      {toasts.map(t => (
+        <div key={t.id} style={{background:"var(--vp-navy-900)",color:"#fff",padding:"10px 18px",borderRadius:"var(--vp-r-md)",fontSize:13,boxShadow:"var(--vp-sh-md)"}}>
+          {t.message}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ================================================================
+// SHARED PAGE PIECES
+// ================================================================
+function VpDisclaimer() {
+  return (
+    <div className="vp-disclaimer">
+      <strong>Dados fornecidos pelo tutor e pelo dispositivo.</strong><br/>
+      O Pet Pulse não substitui avaliação clínica.
+    </div>
+  );
+}
+
+function PlaceholderPage({ title }) {
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header"><h1>{title}</h1></div>
+      <div className="vp-card"><div className="vp-empty">Em construção.</div></div>
+    </div>
+  );
+}
+
+// ================================================================
+// DASHBOARD
+// ================================================================
+function buildActivityFeed(state) {
+  const rows = getPatientRows(state);
+  const items = [];
+  const hasEligibleAlertsAccess = state.vetShare.grants.some(hasActiveAlertsAccess);
+  if (hasEligibleAlertsAccess) {
+    state.healthAlerts.forEach(a => items.push({
+      id: `feed-alert-${a.id}`, type: "alert", timestamp: a.createdAt,
+      text: `Novo alerta para ${state.pet.name}: ${a.title}`,
+    }));
+  }
+  state.vetShare.reports.forEach(r => items.push({
+    id: `feed-report-${r.id}`, type: "report", timestamp: r.generatedAt,
+    text: `Relatório recebido de ${rows.find(row => row.grant.id === r.grantId)?.tutorName || state.tutorName} sobre ${state.pet.name}.`,
+  }));
+  state.vetShare.history.forEach(h => items.push({
+    id: `feed-history-${h.id}`, type: "history", timestamp: h.timestamp, text: h.summary,
+  }));
+  return items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 8);
+}
+
+function DashboardPage({ state, onOpenPatient, onGoToPage }) {
+  const rows = getPatientRows(state);
+  const sharedCount = rows.length;
+  const hasEligibleAlertsAccess = state.vetShare.grants.some(hasActiveAlertsAccess);
+  const unreadAlerts = hasEligibleAlertsAccess ? state.healthAlerts.filter(a => !a.reviewedByVetAt) : [];
+  const reports = state.vetShare.reports;
+  const expiringSoon = rows.filter(r => r.status === "expiring");
+  const feed = buildActivityFeed(state);
+
+  const feedIcon = { alert: I.alert, report: I.fileText, history: I.shield };
+
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header">
+        <div>
+          <h1>Bom dia, {state.vetUser.name}</h1>
+          <p>Resumo dos pacientes com acesso compartilhado com você.</p>
+        </div>
+      </div>
+
+      <div className="vp-grid cols-4">
+        <div className="vp-card">
+          <div className="vp-card-title">Pacientes compartilhados</div>
+          <div style={{fontSize:28,fontWeight:700}}>{sharedCount}</div>
+        </div>
+        <div className="vp-card">
+          <div className="vp-card-title">Alertas recentes</div>
+          <div style={{fontSize:28,fontWeight:700,color: unreadAlerts.length ? "var(--vp-bad)" : "var(--vp-ink)"}}>{unreadAlerts.length}</div>
+        </div>
+        <div className="vp-card">
+          <div className="vp-card-title">Relatórios recebidos</div>
+          <div style={{fontSize:28,fontWeight:700}}>{reports.length}</div>
+        </div>
+        <div className="vp-card">
+          <div className="vp-card-title">Acessos expirando</div>
+          <div style={{fontSize:28,fontWeight:700,color: expiringSoon.length ? "var(--vp-warn)" : "var(--vp-ink)"}}>{expiringSoon.length}</div>
+        </div>
+      </div>
+
+      <div className="vp-grid cols-2">
+        <div className="vp-card">
+          <div className="vp-card-title">Pacientes</div>
+          {rows.length === 0 ? <div className="vp-empty">Nenhum paciente compartilhado ainda.</div> : (
+            <div style={{display:"flex",flexDirection:"column",gap:10}}>
+              {rows.map(row => (
+                <div key={row.patientKey} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,paddingBottom:10,borderBottom:"1px solid var(--vp-ice-2)"}}>
+                  <div>
+                    <div style={{fontWeight:600}}>{row.pet.name} <span style={{fontWeight:400,color:"var(--vp-muted)"}}>· compartilhado com {row.vet.name}</span></div>
+                    <div style={{fontSize:12.5,color:"var(--vp-muted)"}}>{row.pet.breed} · Tutor: {row.tutorName}</div>
+                  </div>
+                  <div style={{display:"flex",alignItems:"center",gap:8}}>
+                    <span className={`vp-chip status-${row.status}`}>{GRANT_STATUS_LABELS[row.status]}</span>
+                    <button className="vp-btn ghost" onClick={() => onOpenPatient(row.patientKey)}>Ver paciente</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          <div style={{marginTop:10}}>
+            <button className="vp-btn ghost" onClick={() => onGoToPage("patients")}>Ver todos os pacientes <I.chevron/></button>
+          </div>
+        </div>
+
+        <div className="vp-card">
+          <div className="vp-card-title">Atividade recente</div>
+          {feed.length === 0 ? <div className="vp-empty">Sem atividade recente.</div> : (
+            <div className="vp-timeline">
+              {feed.map(item => {
+                const Icon = feedIcon[item.type];
+                return (
+                  <div key={item.id} className="vp-timeline-item">
+                    <div className="vp-timeline-icon"><Icon/></div>
+                    <div>
+                      <div style={{fontSize:13}}>{item.text}</div>
+                      <div className="vp-timeline-time">{formatRelativeTime(item.timestamp)}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <VpDisclaimer/>
+    </div>
+  );
+}
+
+// ================================================================
+// PACIENTES
+// ================================================================
+function PatientsPage({ state, onOpenPatient }) {
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const rows = getPatientRows(state);
+
+  const filtered = rows.filter(row => {
+    const matchesQuery = !query.trim() || (row.pet.name + " " + row.tutorName + " " + row.vet.name).toLowerCase().includes(query.trim().toLowerCase());
+    const matchesStatus = statusFilter === "all" || row.status === statusFilter;
+    return matchesQuery && matchesStatus;
+  });
+
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header">
+        <div>
+          <h1>Pacientes</h1>
+          <p>Pets com acesso compartilhado por um tutor, ativo ou histórico.</p>
+        </div>
+      </div>
+
+      <div className="vp-card">
+        <div style={{display:"flex",gap:10,marginBottom:16,flexWrap:"wrap"}}>
+          <div className="vp-search" style={{flex:1}}>
+            <I.search/>
+            <input placeholder="Buscar por pet, tutor ou veterinário" value={query} onChange={e => setQuery(e.target.value)}/>
+          </div>
+          <select className="vp-select" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+            <option value="all">Todos os status</option>
+            <option value="active">Ativo</option>
+            <option value="expiring">Expirando</option>
+            <option value="expired">Expirado</option>
+            <option value="revoked">Revogado</option>
+          </select>
+        </div>
+
+        {filtered.length === 0 ? <div className="vp-empty">Nenhum paciente encontrado.</div> : (
+          <table className="vp-table">
+            <thead>
+              <tr>
+                <th>Pet</th><th>Tutor</th><th>Raça</th><th>Idade</th>
+                <th>Validade do acesso</th><th>Último alerta</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map(row => (
+                <tr key={row.patientKey}>
+                  <td>
+                    <div style={{fontWeight:600}}>{row.pet.name}</div>
+                    <div style={{fontSize:11.5,color:"var(--vp-muted)"}}>com {row.vet.name}</div>
+                  </td>
+                  <td>{row.tutorName}</td>
+                  <td>{row.pet.breed}</td>
+                  <td>{row.pet.ageYears} anos</td>
+                  <td>{formatDate(row.grant.expiresAt)}</td>
+                  <td>{row.lastAlert ? row.lastAlert.title : "—"}</td>
+                  <td><span className={`vp-chip status-${row.status}`}>{GRANT_STATUS_LABELS[row.status]}</span></td>
+                  <td><button className="vp-btn ghost" onClick={() => onOpenPatient(row.patientKey)}>Ver paciente</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ================================================================
+// SPARKLINE (shared by Resumo tab)
+// ================================================================
+function VpSparkline({ data, color }) {
+  const width = 72, height = 26, pad = 2;
+  const values = data.map(d => d.value);
+  const min = Math.min(...values), max = Math.max(...values);
+  const range = max - min || 1;
+  const points = values.map((v, i) => {
+    const x = pad + (i / (values.length - 1)) * (width - pad * 2);
+    const y = height - pad - ((v - min) / range) * (height - pad * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  return (
+    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      <polyline points={points} fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+const SUMMARY_METRIC_DEFS = [
+  { key: "healthScore", label: "Score de saúde", unit: "", icon: I.heart, color: "var(--vp-navy-700)",
+    getValue: h => h.healthScore, getTrend: () => null, getChange: () => null, sparkKey: null },
+  { key: "sleep", label: "Sono", unit: "h", icon: I.moon, color: "var(--vp-teal)",
+    getValue: h => h.sleepHours, getTrend: h => h.sleepTrend, getChange: h => h.sleepChangePct, sparkKey: "sleep" },
+  { key: "activity", label: "Atividade", unit: "min", icon: I.activity, color: "var(--vp-good)",
+    getValue: h => h.activityMinutes, getTrend: h => h.activityTrend, getChange: h => h.activityChangePct, sparkKey: "activity" },
+  { key: "heartRate", label: "Batimento", unit: "bpm", icon: I.heart, color: "var(--vp-bad)",
+    getValue: h => h.heartRateBpm, getTrend: () => null, getChange: () => null, sparkKey: "heartRate" },
+  { key: "temperature", label: "Temperatura", unit: "°C", icon: I.thermometer, color: "var(--vp-warn)",
+    getValue: h => h.temperatureCelsius, getTrend: () => null, getChange: () => null, sparkKey: "temperature" },
+  { key: "behavior", label: "Comportamento", unit: "", icon: I.face, color: "var(--vp-teal)",
+    getValue: h => h.behaviorScore, getTrend: h => h.behaviorTrend, getChange: h => h.behaviorChangePct, sparkKey: "behavior",
+    getSuffix: h => ` · ${getBehaviorLabel(h.behaviorScore)}` },
+];
+
+function PatientSummaryTab({ state, row }) {
+  const { health, healthHistory } = state;
+  return (
+    <div className="vp-grid cols-3">
+      {SUMMARY_METRIC_DEFS.map(def => {
+        const value = def.getValue(health);
+        const trend = def.getTrend(health);
+        const change = def.getChange(health);
+        const TrendIcon = trend === "up" ? I.trendUp : trend === "down" ? I.trendDown : null;
+        return (
+          <div className="vp-card" key={def.key}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+              <div className="vp-card-title" style={{marginBottom:6}}>{def.label}</div>
+              <div style={{color:def.color}}><def.icon style={{width:16,height:16}}/></div>
+            </div>
+            <div style={{fontSize:24,fontWeight:700}}>
+              {value}{def.unit ? <span style={{fontSize:13,fontWeight:500,color:"var(--vp-muted)"}}> {def.unit}</span> : null}
+              {def.getSuffix && <span style={{fontSize:12.5,fontWeight:500,color:"var(--vp-muted)"}}>{def.getSuffix(health)}</span>}
+            </div>
+            {trend && (
+              <div style={{display:"flex",alignItems:"center",gap:4,fontSize:12,fontWeight:600,color: trend === "up" ? "var(--vp-good)" : "var(--vp-bad)",marginTop:4}}>
+                <TrendIcon style={{width:13,height:13}}/> {change > 0 ? "+" : ""}{change}%
+              </div>
+            )}
+            {def.sparkKey && <div style={{marginTop:8}}><VpSparkline data={healthHistory[def.sparkKey].slice(-7)} color={def.color}/></div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ================================================================
+// HISTÓRICO
+// ================================================================
+function buildPatientHistory(state) {
+  const items = [];
+  state.checkIns.forEach(c => items.push({
+    id: `hist-checkin-${c.id}`, type: "checkin", timestamp: c.createdAt,
+    text: `Check-in em ${c.place} · humor: ${c.mood}${c.note ? " — " + c.note : ""}`,
+  }));
+  state.healthAlerts.forEach(a => items.push({
+    id: `hist-alert-${a.id}`, type: "alert", timestamp: a.createdAt, text: a.title,
+  }));
+  state.bodyAnalyses.forEach(b => items.push({
+    id: `hist-body-${b.id}`, type: "body", timestamp: b.createdAt,
+    text: `Análise corporal · score ${b.score} (${b.rangeLabel})`,
+  }));
+  state.routine.forEach(r => items.push({
+    id: `hist-routine-${r.id}`, type: "routine", timestamp: new Date().toISOString(), text: `${r.label} · ${r.meta}`,
+  }));
+  return items.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+}
+
+const HISTORY_ICONS = { checkin: I.paw, alert: I.alert, body: I.camera, routine: I.clock };
+
+function PatientHistoryTab({ state }) {
+  const items = buildPatientHistory(state);
+  return (
+    <div className="vp-card">
+      <div className="vp-card-title">Linha do tempo</div>
+      {items.length === 0 ? <div className="vp-empty">Sem eventos registrados.</div> : (
+        <div className="vp-timeline">
+          {items.map(item => {
+            const Icon = HISTORY_ICONS[item.type];
+            return (
+              <div key={item.id} className="vp-timeline-item">
+                <div className="vp-timeline-icon"><Icon/></div>
+                <div>
+                  <div style={{fontSize:13}}>{item.text}</div>
+                  <div className="vp-timeline-time">{formatRelativeTime(item.timestamp)}</div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ================================================================
+// SINAIS — line chart
+// ================================================================
+function VpLineChart({ data, color, unit }) {
+  const width = 640, height = 200;
+  const padL = 34, padR = 12, padT = 14, padB = 24;
+  const innerW = width - padL - padR;
+  const innerH = height - padT - padB;
+
+  const values = data.map(d => d.value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = (max - min) || 1;
+  const yMin = min - range * 0.15;
+  const yMax = max + range * 0.15;
+  const yRange = yMax - yMin || 1;
+
+  const pointAt = (i, v) => ({
+    x: padL + (data.length === 1 ? innerW / 2 : (i / (data.length - 1)) * innerW),
+    y: padT + innerH - ((v - yMin) / yRange) * innerH,
+  });
+  const points = data.map((d, i) => pointAt(i, d.value));
+  const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+  const areaPath = `${linePath} L${points[points.length - 1].x.toFixed(1)},${padT + innerH} L${points[0].x.toFixed(1)},${padT + innerH} Z`;
+
+  return (
+    <svg width="100%" viewBox={`0 0 ${width} ${height}`} style={{overflow:"visible"}}>
+      <path d={areaPath} fill={color} opacity="0.08"/>
+      <path d={linePath} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <text x={padL} y={14} fontSize="11" fill="var(--vp-muted)">{max}{unit}</text>
+      <text x={padL} y={height - padB + 16} fontSize="11" fill="var(--vp-muted)">{min}{unit}</text>
+    </svg>
+  );
+}
+
+const VITALS_METRIC_DEFS = [
+  { key: "heartRate",   label: "Batimento",  unit: " bpm", color: "var(--vp-bad)" },
+  { key: "temperature", label: "Temperatura", unit: "°C",   color: "var(--vp-warn)" },
+  { key: "sleep",       label: "Sono",        unit: "h",    color: "var(--vp-teal)" },
+  { key: "activity",    label: "Atividade",   unit: " min", color: "var(--vp-good)" },
+];
+
+function PatientVitalsTab({ state }) {
+  const [metricKey, setMetricKey] = useState("heartRate");
+  const def = VITALS_METRIC_DEFS.find(m => m.key === metricKey);
+  const data = state.healthHistory[metricKey];
+
+  return (
+    <div className="vp-card">
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14,flexWrap:"wrap",gap:10}}>
+        <div className="vp-card-title" style={{marginBottom:0}}>Sinais — últimos 30 dias</div>
+        <div style={{display:"flex",gap:6}}>
+          {VITALS_METRIC_DEFS.map(m => (
+            <button key={m.key} className={`vp-btn ${metricKey === m.key ? "primary" : "ghost"}`} onClick={() => setMetricKey(m.key)}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <VpLineChart data={data} color={def.color} unit={def.unit}/>
+    </div>
+  );
+}
+
+// ================================================================
+// ALERTAS
+// ================================================================
+const ALERT_SEVERITY_LABELS = { attention: "Atenção", observation: "Observação", info: "Informativo" };
+
+function alertDurationLabel(createdAt) {
+  const diffMs = Date.now() - new Date(createdAt).getTime();
+  const diffH = Math.round(diffMs / (60 * 60 * 1000));
+  if (diffH < 24) return `${diffH}h em aberto`;
+  const diffD = Math.round(diffH / 24);
+  return `${diffD} dia${diffD > 1 ? "s" : ""} em aberto`;
+}
+
+function AlertRow({ alert, onMarkReviewed, showPetName, petName }) {
+  return (
+    <div className="vp-card" style={{display:"flex",flexDirection:"column",gap:8}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
+        <div>
+          <div style={{display:"flex",alignItems:"center",gap:8}}>
+            <span className={`vp-chip status-${alert.severity}`}>{ALERT_SEVERITY_LABELS[alert.severity]}</span>
+            {showPetName && <span style={{fontSize:12.5,color:"var(--vp-muted)"}}>{petName}</span>}
+          </div>
+          <div style={{fontWeight:600,marginTop:6}}>{alert.title}</div>
+          <div style={{fontSize:13,color:"var(--vp-muted)",marginTop:2}}>{alert.reason}</div>
+        </div>
+        <span className={`vp-chip ${alert.reviewedByVetAt ? "status-active" : "status-attention"}`}>
+          {alert.reviewedByVetAt ? "Revisado" : "Pendente"}
+        </span>
+      </div>
+      <div style={{display:"flex",gap:16,fontSize:12.5,color:"var(--vp-muted)",flexWrap:"wrap"}}>
+        <span>Início: {formatDate(alert.createdAt)}</span>
+        <span>{alertDurationLabel(alert.createdAt)}</span>
+        <span>Comparação: {alert.comparison.current}{alert.comparison.unit} (média: {alert.comparison.baseline}{alert.comparison.unit})</span>
+      </div>
+      {alert.acknowledgedByTutorAt && (
+        <div style={{fontSize:12.5,color:"var(--vp-muted)"}}>
+          <I.check style={{width:12,height:12}}/> Tutor acompanhou · {formatDate(alert.acknowledgedByTutorAt)}
+        </div>
+      )}
+      {!alert.reviewedByVetAt && (
+        <div>
+          <button className="vp-btn ghost" onClick={() => onMarkReviewed(alert.id)}><I.check/> Marcar como revisado</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PatientAlertsTab({ state, row, onMarkReviewed }) {
+  if (!hasActiveAlertsAccess(row.grant)) {
+    return <div className="vp-card"><div className="vp-empty">O tutor não autorizou o compartilhamento de alertas.</div></div>;
+  }
+  if (state.healthAlerts.length === 0) return <div className="vp-card"><div className="vp-empty">Nenhum alerta registrado.</div></div>;
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:12}}>
+      {state.healthAlerts.map(a => <AlertRow key={a.id} alert={a} onMarkReviewed={onMarkReviewed}/>)}
+    </div>
+  );
+}
+
+function GlobalAlertsPage({ state, onMarkReviewed }) {
+  const [severityFilter, setSeverityFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const hasEligibleAccess = state.vetShare.grants.some(hasActiveAlertsAccess);
+  // Fase 4B-1 — dedup por id (defensivo: a fonte é um único array local,
+  // mas o requisito pede explicitamente essa garantia).
+  const accessibleAlerts = hasEligibleAccess ? Array.from(new Map(state.healthAlerts.map(a => [a.id, a])).values()) : [];
+  const alerts = accessibleAlerts
+    .filter(a => severityFilter === "all" || a.severity === severityFilter)
+    .filter(a => statusFilter === "all" || (statusFilter === "pending" ? !a.reviewedByVetAt : a.reviewedByVetAt))
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header">
+        <div>
+          <h1>Alertas</h1>
+          <p>Alertas de todos os pacientes com acesso ativo.</p>
+        </div>
+        <div style={{display:"flex",gap:10}}>
+          <select className="vp-select" value={severityFilter} onChange={e => setSeverityFilter(e.target.value)}>
+            <option value="all">Todas as severidades</option>
+            <option value="attention">Atenção</option>
+            <option value="observation">Observação</option>
+            <option value="info">Informativo</option>
+          </select>
+          <select className="vp-select" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+            <option value="all">Todos os status</option>
+            <option value="pending">Pendente</option>
+            <option value="reviewed">Revisado</option>
+          </select>
+        </div>
+      </div>
+      {alerts.length === 0 ? <div className="vp-card"><div className="vp-empty">Nenhum alerta encontrado.</div></div> : (
+        <div style={{display:"flex",flexDirection:"column",gap:12}}>
+          {alerts.map(a => <AlertRow key={a.id} alert={a} onMarkReviewed={onMarkReviewed} showPetName petName={state.pet.name}/>)}
+        </div>
+      )}
+      <VpDisclaimer/>
+    </div>
+  );
+}
+
+// ================================================================
+// RELATÓRIOS
+// ================================================================
+function downloadTextFile(filename, content) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function reportToText(report, row) {
+  const lines = [
+    `Pet Pulse Vet — Relatório de saúde`,
+    `Paciente: ${row.pet.name} (${row.pet.breed}, ${row.pet.ageYears} anos)`,
+    `Tutor: ${row.tutorName}`,
+    `Gerado em: ${formatDate(report.generatedAt)}`,
+    `Janela de dados: ${report.dataWindow}`,
+    ``,
+  ];
+  if (report.snapshot.healthSummary) lines.push(`Score de saúde: ${report.snapshot.healthSummary.healthScore}/100 (${report.snapshot.healthSummary.statusLabel})`);
+  if (report.snapshot.sleep) lines.push(`Sono: ${report.snapshot.sleep.hours}h (${report.snapshot.sleep.changePct > 0 ? "+" : ""}${report.snapshot.sleep.changePct}%)`);
+  if (report.snapshot.activity) lines.push(`Atividade: ${report.snapshot.activity.minutes}min (${report.snapshot.activity.changePct}%)`);
+  if (report.snapshot.heartRate) lines.push(`Batimento: ${report.snapshot.heartRate.bpm}bpm`);
+  if (report.snapshot.temperature) lines.push(`Temperatura: ${report.snapshot.temperature.celsius}°C`);
+  if (report.snapshot.alerts) lines.push(``, `Alertas:`, ...report.snapshot.alerts.map(a => `- ${a.title} (${a.severity})`));
+  if (report.snapshot.checkIns) lines.push(``, `Check-ins:`, ...report.snapshot.checkIns.map(c => `- ${formatDate(c.createdAt)} · ${c.place} · humor: ${c.mood}`));
+  return lines.join("\n");
+}
+
+function ReportReviewSection({ report, onMarkReviewed }) {
+  const reviewed = report.reviewStatus === "reviewed";
+  return (
+    <div className="vp-card" style={{background:"var(--vp-teal-soft)",border:"1px solid var(--vp-teal)"}}>
+      <div className="vp-card-title">Revisão veterinária</div>
+      <div style={{display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",marginBottom:10}}>
+        <span className={`vp-chip status-${reviewed ? "active" : "observation"}`}>{reviewed ? "Revisado" : "Pendente"}</span>
+        {reviewed && report.reviewedAt && <span style={{fontSize:12.5,color:"var(--vp-muted)"}}>em {formatDate(report.reviewedAt)}</span>}
+      </div>
+      <button className="vp-btn ghost" disabled={reviewed} onClick={() => onMarkReviewed(report.id)}>
+        <I.check/> {reviewed ? "Revisado" : "Marcar como revisado"}
+      </button>
+    </div>
+  );
+}
+
+function TutorMessageSection({ report, tutorName, onSave }) {
+  const [draft, setDraft] = useState(report.tutorVisibleMessage || "");
+  return (
+    <div className="no-print">
+      <div className="vp-card-title">Mensagem para o tutor</div>
+      <div style={{fontSize:12,color:"var(--vp-muted)",marginBottom:6}}>Esta mensagem ficará visível para {tutorName} no relatório.</div>
+      <textarea
+        value={draft}
+        onChange={e => setDraft(e.target.value)}
+        rows={3}
+        style={{width:"100%",padding:10,border:"1px solid var(--vp-line)",borderRadius:"var(--vp-r-md)",fontFamily:"inherit",fontSize:13}}
+        placeholder="Orientação ou observação para o tutor..."
+      />
+      <div style={{display:"flex",gap:8,marginTop:8}}>
+        <button className="vp-btn ghost" onClick={() => onSave(report.id, draft)}>Salvar mensagem</button>
+        {report.tutorVisibleMessage && <button className="vp-btn ghost" onClick={() => { setDraft(""); onSave(report.id, ""); }}>Remover</button>}
+      </div>
+    </div>
+  );
+}
+
+function InternalObservationSection({ reportId, text, onSave, onRemove }) {
+  const [draft, setDraft] = useState(text || "");
+  return (
+    <div className="no-print">
+      <div className="vp-card-title">Observação interna</div>
+      <div style={{fontSize:12,color:"var(--vp-muted)",marginBottom:6}}>Visível apenas para profissionais veterinários.</div>
+      <textarea
+        value={draft}
+        onChange={e => setDraft(e.target.value)}
+        rows={3}
+        style={{width:"100%",padding:10,border:"1px solid var(--vp-line)",borderRadius:"var(--vp-r-md)",fontFamily:"inherit",fontSize:13}}
+        placeholder="Observação clínica interna sobre este relatório..."
+      />
+      <div style={{display:"flex",gap:8,marginTop:8}}>
+        <button className="vp-btn ghost" onClick={() => onSave(reportId, draft)}>Salvar observação interna</button>
+        {text && <button className="vp-btn ghost" onClick={() => { setDraft(""); onRemove(reportId); }}>Remover</button>}
+      </div>
+    </div>
+  );
+}
+
+function ReportViewModal({ report, row, internalObservation, onClose, onMarkReviewed, onSaveTutorMessage, onSaveInternalObservation, onRemoveInternalObservation }) {
+  return (
+    <div className="vp-modal-overlay" onClick={onClose}>
+      <div className="vp-modal" onClick={e => e.stopPropagation()}>
+        <div className="vp-modal-header no-print">
+          <h3>Relatório · {row.pet.name}</h3>
+          <button className="vp-modal-close" onClick={onClose} aria-label="Fechar"><I.x/></button>
+        </div>
+        <div className="vp-modal-body">
+          <div style={{fontSize:12.5,color:"var(--vp-muted)"}}>Gerado em {formatDate(report.generatedAt)} · janela: {report.dataWindow === "24h" ? "últimas 24h" : report.dataWindow === "7d" ? "últimos 7 dias" : "últimos 30 dias"}</div>
+          {report.snapshot.healthSummary && <div><strong>Score de saúde:</strong> {report.snapshot.healthSummary.healthScore}/100 ({report.snapshot.healthSummary.statusLabel})</div>}
+          {report.snapshot.sleep && <div><strong>Sono:</strong> {report.snapshot.sleep.hours}h ({report.snapshot.sleep.changePct > 0 ? "+" : ""}{report.snapshot.sleep.changePct}%)</div>}
+          {report.snapshot.activity && <div><strong>Atividade:</strong> {report.snapshot.activity.minutes}min ({report.snapshot.activity.changePct}%)</div>}
+          {report.snapshot.heartRate && <div><strong>Batimento:</strong> {report.snapshot.heartRate.bpm}bpm</div>}
+          {report.snapshot.temperature && <div><strong>Temperatura:</strong> {report.snapshot.temperature.celsius}°C</div>}
+          {report.snapshot.alerts && report.snapshot.alerts.length > 0 && (
+            <div>
+              <strong>Alertas:</strong>
+              <ul style={{paddingLeft:18}}>{report.snapshot.alerts.map(a => <li key={a.id}>{a.title} ({a.severity})</li>)}</ul>
+            </div>
+          )}
+          {report.snapshot.checkIns && report.snapshot.checkIns.length > 0 && (
+            <div>
+              <strong>Check-ins:</strong>
+              <ul style={{paddingLeft:18}}>{report.snapshot.checkIns.map(c => <li key={c.id}>{formatDate(c.createdAt)} · {c.place} · humor: {c.mood}</li>)}</ul>
+            </div>
+          )}
+          <ReportReviewSection report={report} onMarkReviewed={onMarkReviewed}/>
+          {/* key = valor externo salvo (não o draft local digitado): assim, sincronização
+              entre abas via evento storage (mensagem/observação mudando "por baixo" enquanto
+              o modal já está aberto) remonta o campo com o valor novo; digitar sem salvar
+              não muda a key, então não interrompe o usuário no meio da digitação. */}
+          <TutorMessageSection key={`msg:${report.tutorVisibleMessage || ""}`} report={report} tutorName={row.tutorName} onSave={onSaveTutorMessage}/>
+          <InternalObservationSection key={`obs:${internalObservation}`} reportId={report.id} text={internalObservation} onSave={onSaveInternalObservation} onRemove={onRemoveInternalObservation}/>
+          <div className="no-print" style={{display:"flex",gap:10}}>
+            <button className="vp-btn ghost" onClick={() => window.print()}><I.printer/> Imprimir</button>
+            <button className="vp-btn ghost" onClick={() => downloadTextFile(`relatorio-${row.pet.name.toLowerCase()}-${report.id}.txt`, reportToText(report, row))}><I.download/> Exportar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReportRow({ report, row, onView }) {
+  const reviewed = report.reviewStatus === "reviewed";
+  return (
+    <div className="vp-card" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+      <div>
+        <div style={{fontWeight:600,display:"flex",alignItems:"center",gap:8}}>
+          {row.pet.name} · {formatDate(report.generatedAt)}
+          <span className={`vp-chip status-${reviewed ? "active" : "observation"}`}>{reviewed ? "Revisado" : "Pendente"}</span>
+        </div>
+        <div style={{fontSize:12.5,color:"var(--vp-muted)"}}>Janela: {report.dataWindow} · Tutor: {row.tutorName}</div>
+      </div>
+      <button className="vp-btn ghost" onClick={() => onView(report)}><I.eye/> Visualizar</button>
+    </div>
+  );
+}
+
+function PatientReportsTab({ state, row, viewingReport, onView, onCloseView, onMarkReviewed, onSaveTutorMessage, onSaveInternalObservation, onRemoveInternalObservation }) {
+  const reports = state.vetShare.reports.filter(r => r.grantId === row.grant.id);
+  const internalObservationFor = report => ((state.internalReportObservations || []).find(o => o.reportId === report.id) || {}).text || "";
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:12}}>
+      {reports.length === 0 ? <div className="vp-card"><div className="vp-empty">Nenhum relatório recebido.</div></div> :
+        reports.map(r => <ReportRow key={r.id} report={r} row={row} onView={onView}/>)}
+      {viewingReport && (
+        <ReportViewModal
+          report={viewingReport} row={row} onClose={onCloseView}
+          internalObservation={internalObservationFor(viewingReport)}
+          onMarkReviewed={onMarkReviewed} onSaveTutorMessage={onSaveTutorMessage}
+          onSaveInternalObservation={onSaveInternalObservation} onRemoveInternalObservation={onRemoveInternalObservation}
+        />
+      )}
+    </div>
+  );
+}
+
+function GlobalReportsPage({ state, viewingReport, onView, onCloseView, onMarkReviewed, onSaveTutorMessage, onSaveInternalObservation, onRemoveInternalObservation }) {
+  const rows = getPatientRows(state);
+  const reports = state.vetShare.reports.slice().sort((a, b) => new Date(b.generatedAt) - new Date(a.generatedAt));
+  const rowFor = report => rows.find(r => r.grant.id === report.grantId);
+  const internalObservationFor = report => ((state.internalReportObservations || []).find(o => o.reportId === report.id) || {}).text || "";
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header">
+        <div><h1>Relatórios</h1><p>Relatórios recebidos de todos os pacientes.</p></div>
+      </div>
+      {reports.length === 0 ? <div className="vp-card"><div className="vp-empty">Nenhum relatório recebido ainda.</div></div> : (
+        <div style={{display:"flex",flexDirection:"column",gap:12}}>
+          {reports.map(r => <ReportRow key={r.id} report={r} row={rowFor(r)} onView={onView}/>)}
+        </div>
+      )}
+      {viewingReport && (
+        <ReportViewModal
+          report={viewingReport} row={rowFor(viewingReport)} onClose={onCloseView}
+          internalObservation={internalObservationFor(viewingReport)}
+          onMarkReviewed={onMarkReviewed} onSaveTutorMessage={onSaveTutorMessage}
+          onSaveInternalObservation={onSaveInternalObservation} onRemoveInternalObservation={onRemoveInternalObservation}
+        />
+      )}
+      <VpDisclaimer/>
+    </div>
+  );
+}
+
+// ================================================================
+// ANOTAÇÕES
+// ================================================================
+function PatientNotesTab({ notes, onAdd, onUpdate, onDelete }) {
+  const [draft, setDraft] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [editDraft, setEditDraft] = useState("");
+
+  function submitNew() {
+    if (!draft.trim()) return;
+    onAdd(draft.trim());
+    setDraft("");
+  }
+  function startEdit(note) { setEditingId(note.id); setEditDraft(note.text); }
+  function saveEdit(id) { onUpdate(id, editDraft.trim()); setEditingId(null); }
+
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:12}}>
+      <div className="vp-card" style={{background:"var(--vp-teal-soft)",border:"1px solid var(--vp-teal)"}}>
+        <div style={{fontSize:12.5,color:"var(--vp-navy-700)"}}>
+          Notas internas — visíveis apenas para você. Não alteram os dados do tutor.
+        </div>
+      </div>
+
+      <div className="vp-card">
+        <div className="vp-card-title">Nova anotação</div>
+        <textarea
+          value={draft} onChange={e => setDraft(e.target.value)} rows={3}
+          style={{width:"100%",padding:10,border:"1px solid var(--vp-line)",borderRadius:"var(--vp-r-md)",fontFamily:"inherit",fontSize:13}}
+          placeholder="Anotação clínica interna..."
+        />
+        <button className="vp-btn primary" style={{marginTop:8}} onClick={submitNew}><I.plus/> Adicionar nota</button>
+      </div>
+
+      {notes.length === 0 ? <div className="vp-card"><div className="vp-empty">Nenhuma anotação registrada.</div></div> :
+        notes.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(note => (
+          <div className="vp-card" key={note.id}>
+            {editingId === note.id ? (
+              <>
+                <textarea
+                  value={editDraft} onChange={e => setEditDraft(e.target.value)} rows={3}
+                  style={{width:"100%",padding:10,border:"1px solid var(--vp-line)",borderRadius:"var(--vp-r-md)",fontFamily:"inherit",fontSize:13}}
+                />
+                <div style={{display:"flex",gap:8,marginTop:8}}>
+                  <button className="vp-btn primary" onClick={() => saveEdit(note.id)}>Salvar</button>
+                  <button className="vp-btn ghost" onClick={() => setEditingId(null)}>Cancelar</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div style={{fontSize:13}}>{note.text}</div>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:8}}>
+                  <span style={{fontSize:11.5,color:"var(--vp-muted)"}}>{formatDate(note.createdAt)}{note.updatedAt ? " · editado" : ""}</span>
+                  <div style={{display:"flex",gap:6}}>
+                    <button className="vp-btn ghost" onClick={() => startEdit(note)} aria-label="Editar anotação"><I.edit/></button>
+                    <button className="vp-btn ghost" onClick={() => onDelete(note.id)} aria-label="Excluir anotação"><I.trash/></button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  );
+}
+
+// ================================================================
+// ACESSOS
+// ================================================================
+const VET_DATA_TYPE_LABELS = {
+  healthSummary: "Resumo de saúde", sleep: "Sono", activity: "Atividade", heartRate: "Batimento",
+  temperature: "Temperatura", alerts: "Alertas", routine: "Rotina", checkIns: "Check-ins",
+  bodyAnalyses: "Análises corporais", location: "Localização",
+};
+
+function AccessRow({ row, onRequestRenewal }) {
+  const blocked = isGrantBlocked(row.grant);
+  const alreadyRequested = !!row.grant.renewalRequestedAt;
+  return (
+    <div className="vp-card" style={{display:"flex",flexDirection:"column",gap:10}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:10}}>
+        <div>
+          <div style={{fontWeight:600}}>{row.pet.name} · compartilhado por {row.tutorName}</div>
+          <div style={{fontSize:12.5,color:"var(--vp-muted)"}}>
+            Duração: {row.grant.accessDurationDays} dias · Criado em {formatDate(row.grant.createdAt)}
+          </div>
+        </div>
+        <span className={`vp-chip status-${row.status}`}>{GRANT_STATUS_LABELS[row.status]}</span>
+      </div>
+      <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+        {row.grant.dataTypes.map(dt => <span key={dt} className="vp-chip status-info">{VET_DATA_TYPE_LABELS[dt] || dt}</span>)}
+      </div>
+      <div style={{fontSize:12.5,color:"var(--vp-muted)"}}>
+        {blocked ? "Acesso encerrado" : `Expira ${formatFutureRelativeTime(row.grant.expiresAt)} (${formatDate(row.grant.expiresAt)})`}
+      </div>
+      {row.status !== "revoked" && (
+        <div>
+          <button className="vp-btn ghost" disabled={alreadyRequested} onClick={() => onRequestRenewal(row.grant.id)}>
+            <I.refresh/> {alreadyRequested ? "Renovação solicitada" : "Solicitar renovação"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AccessPage({ state, onRequestRenewal }) {
+  const rows = getPatientRows(state);
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header">
+        <div><h1>Acessos</h1><p>Compartilhamentos de dados autorizados por tutores.</p></div>
+      </div>
+      {rows.length === 0 ? <div className="vp-card"><div className="vp-empty">Nenhum acesso concedido ainda.</div></div> : (
+        <div style={{display:"flex",flexDirection:"column",gap:12}}>
+          {rows.map(row => <AccessRow key={row.patientKey} row={row} onRequestRenewal={onRequestRenewal}/>)}
+        </div>
+      )}
+      <VpDisclaimer/>
+    </div>
+  );
+}
+
+// ================================================================
+// CONFIGURAÇÕES
+// ================================================================
+function SettingsToggleRow({ label, desc, checked, onChange }) {
+  return (
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0",borderBottom:"1px solid var(--vp-ice-2)"}}>
+      <div>
+        <div style={{fontSize:13.5,fontWeight:500}}>{label}</div>
+        <div style={{fontSize:12,color:"var(--vp-muted)"}}>{desc}</div>
+      </div>
+      <button
+        role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
+        style={{width:38,height:22,borderRadius:99,background: checked ? "var(--vp-teal)" : "var(--vp-line)",position:"relative",flexShrink:0}}
+      >
+        <span style={{position:"absolute",top:2,left: checked ? 18 : 2,width:18,height:18,borderRadius:"50%",background:"#fff",transition:"left .15s ease"}}/>
+      </button>
+    </div>
+  );
+}
+
+function SettingsPage({ vetUser }) {
+  const [name, setName] = useState(vetUser.name);
+  const [clinicName, setClinicName] = useState(vetUser.clinicName);
+  const [crmv, setCrmv] = useState(vetUser.crmv);
+  const [email, setEmail] = useState(vetUser.email);
+  const [notifyAlerts, setNotifyAlerts] = useState(true);
+  const [notifyReports, setNotifyReports] = useState(true);
+  const [notifyExpiring, setNotifyExpiring] = useState(false);
+  const { toasts, show } = useToast();
+
+  const inputStyle = { width:"100%", padding:"9px 12px", border:"1px solid var(--vp-line)", borderRadius:"var(--vp-r-md)", fontSize:13, fontFamily:"inherit" };
+  const labelStyle = { fontSize:12.5, fontWeight:600, color:"var(--vp-muted)", marginBottom:5, display:"block" };
+
+  return (
+    <div className="vp-page">
+      <div className="vp-page-header"><div><h1>Configurações</h1><p>Perfil do veterinário e preferências de notificação.</p></div></div>
+
+      <div className="vp-grid cols-2">
+        <div className="vp-card">
+          <div className="vp-card-title">Perfil</div>
+          <div style={{display:"flex",flexDirection:"column",gap:12}}>
+            <div><label style={labelStyle}>Nome</label><input style={inputStyle} value={name} onChange={e => setName(e.target.value)}/></div>
+            <div><label style={labelStyle}>Clínica</label><input style={inputStyle} value={clinicName} onChange={e => setClinicName(e.target.value)}/></div>
+            <div><label style={labelStyle}>CRMV</label><input style={inputStyle} value={crmv} onChange={e => setCrmv(e.target.value)}/></div>
+            <div><label style={labelStyle}>E-mail</label><input style={inputStyle} value={email} onChange={e => setEmail(e.target.value)}/></div>
+            <button className="vp-btn primary" style={{alignSelf:"flex-start"}} onClick={() => show("Perfil atualizado (simulação).")}>Salvar alterações</button>
+          </div>
+        </div>
+
+        <div className="vp-card">
+          <div className="vp-card-title">Notificações</div>
+          <SettingsToggleRow label="Novos alertas" desc="Avisar quando um paciente tiver um novo alerta." checked={notifyAlerts} onChange={setNotifyAlerts}/>
+          <SettingsToggleRow label="Novos relatórios" desc="Avisar quando um relatório for recebido." checked={notifyReports} onChange={setNotifyReports}/>
+          <SettingsToggleRow label="Acesso expirando" desc="Avisar quando um acesso estiver perto de expirar." checked={notifyExpiring} onChange={setNotifyExpiring}/>
+        </div>
+      </div>
+
+      <ToastStack toasts={toasts}/>
+    </div>
+  );
+}
+
+// ================================================================
+// PATIENT DETAIL SHELL
+// ================================================================
+const PATIENT_TABS = [
+  { id: "summary", label: "Resumo" },
+  { id: "history", label: "Histórico" },
+  { id: "vitals",  label: "Sinais" },
+  { id: "alerts",  label: "Alertas" },
+  { id: "reports", label: "Relatórios" },
+  { id: "notes",   label: "Anotações" },
+];
+
+function BlockedPatientView({ row, onRequestRenewal, onBack }) {
+  const alreadyRequested = !!row.grant.renewalRequestedAt;
+  return (
+    <div className="vp-page">
+      <button className="vp-btn ghost" onClick={onBack} style={{alignSelf:"flex-start"}}><I.chevronLeft/> Voltar para Pacientes</button>
+      <div className="vp-card" style={{textAlign:"center",padding:"48px 24px"}}>
+        <div style={{display:"flex",justifyContent:"center",marginBottom:14,color:"var(--vp-bad)"}}><I.lock style={{width:36,height:36}}/></div>
+        <h2 style={{fontSize:17,marginBottom:6}}>Acesso {row.status === "revoked" ? "revogado" : "expirado"}</h2>
+        <p style={{color:"var(--vp-muted)",maxWidth:420,margin:"0 auto 18px"}}>
+          {row.tutorName} {row.status === "revoked" ? "revogou" : "não renovou"} o acesso aos dados de {row.pet.name}.
+          Os dados clínicos não podem mais ser visualizados.
+        </p>
+        {row.status !== "revoked" && (
+          <button className="vp-btn primary" disabled={alreadyRequested} onClick={() => onRequestRenewal(row.grant.id)}>
+            <I.refresh/> {alreadyRequested ? "Renovação solicitada" : "Solicitar renovação"}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PatientDetailShell({ row, activeTab, onTabChange, onBack, children }) {
+  return (
+    <div className="vp-page">
+      <button className="vp-btn ghost" onClick={onBack} style={{alignSelf:"flex-start"}}><I.chevronLeft/> Voltar para Pacientes</button>
+
+      <div className="vp-card" style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:12}}>
+        <div>
+          <h2 style={{fontSize:18}}>{row.pet.name}</h2>
+          <p style={{color:"var(--vp-muted)",fontSize:13}}>{row.pet.breed} · {row.pet.ageYears} anos · Tutor: {row.tutorName} · Compartilhado com: {row.vet.name}</p>
+        </div>
+        <div style={{display:"flex",alignItems:"center",gap:10}}>
+          <span className={`vp-chip status-${row.status}`}>{GRANT_STATUS_LABELS[row.status]}</span>
+          <span style={{fontSize:12.5,color:"var(--vp-muted)"}}>Período autorizado: {row.grant.dataWindow === "24h" ? "últimas 24h" : row.grant.dataWindow === "7d" ? "últimos 7 dias" : "últimos 30 dias"}</span>
+        </div>
+      </div>
+
+      <div className="vp-tabs">
+        {PATIENT_TABS.map(tab => (
+          <button key={tab.id} className={`vp-tab ${activeTab === tab.id ? "active" : ""}`} onClick={() => onTabChange(tab.id)}>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {children}
+
+      <VpDisclaimer/>
+    </div>
+  );
+}
+
+// ================================================================
+// APP SHELL
+// ================================================================
+function App() {
+  const [state, setState] = useState(INITIAL_STATE);
+  // Espelha o state mais recente fora do ciclo de render — usado pelo
+  // roteiro do Modo Apresentação para reler o estado já hidratado sem
+  // cair numa closure presa ao render em que o passo foi disparado
+  // (corrida entre o efeito de hidratação e o de resumeIfPending).
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const [activePage, setActivePage] = useState("dashboard");
+  const [activePatientKey, setActivePatientKey] = useState(null);
+  const [patientTab, setPatientTab] = useState("summary");
+  const [viewingReportId, setViewingReportId] = useState(null);
+  const { toasts, show: showToast } = useToast();
+
+  // Escape fecha o modal de relatório aberto
+  useEffect(() => {
+    function onKey(e) {
+      if (e.key !== "Escape") return;
+      const close = document.querySelector(".vp-modal-overlay .vp-modal-close");
+      if (close) close.click();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Fase 2 — hidratação de vets/grants/reports/history a partir do
+  // estado compartilhado. Fase 3C-1 — passa também a hidratar vetNotes
+  // e internalReportObservations a partir de pp_vet_private_v1 (getVetView
+  // já une os dois). Fase 4B-1 — passa também a hidratar healthAlerts. O
+  // restante do estado local do portal (pet, UI) continua intocado.
+  useEffect(() => {
+    if (!window.PetPulseState) {
+      console.warn("[PetPulse] PetPulseState indisponível — vet-app.html segue com estado local.");
+      return;
+    }
+    // Ignora o snapshot recebido pelo subscribe (só cobre pp_shared_v1) e
+    // relê getVetView() sempre — é a única forma de captar mudanças em
+    // pp_vet_private_v1 (notas, observações internas) também.
+    function hydrate() {
+      const view = window.PetPulseState.getVetView();
+      setState(s => ({
+        ...s,
+        healthAlerts: mergeHealthAlertsWithShared(s.healthAlerts, view.healthAlerts.map(sharedHealthAlertToVetLocal)),
+        vetNotes: mergeLocalWithShared(s.vetNotes, view.vetNotes.map(privateNoteToVetLocal)),
+        internalReportObservations: mergeObservationsByReportId(s.internalReportObservations || [], view.internalReportObservations),
+        vetShare: {
+          ...s.vetShare,
+          vets: sharedVetsToLocal(view.vets),
+          grants: mergeLocalWithShared(s.vetShare.grants, view.grants.map(g => sharedGrantToVetLocal(g))),
+          reports: mergeLocalWithShared(s.vetShare.reports, view.reports.map(r => sharedReportToVetLocal(r, view.grants))),
+          history: mergeLocalWithShared(s.vetShare.history, view.shareHistory.map(sharedHistoryToLocal)),
+        },
+      }));
+    }
+    hydrate();
+    return window.PetPulseState.subscribe(hydrate);
+  }, []);
+
+  // Fase 5B-1B — o roteiro "sono" passa a usar o grant/relatório reais
+  // criados pelo tutor (window.PetPulseDemo.getRefs()), nunca mais um
+  // paciente/relatório fabricado aqui. Sem PetPulseState ou sem refs, os
+  // passos avisam discretamente e não quebram a navegação da demo.
+  function openRealPatientWithRetry(grantId, attemptsLeft) {
+    const exists = stateRef.current.vetShare.grants.some(g => g.id === grantId);
+    if (exists) { goToPatient(grantId); return; }
+    if (attemptsLeft <= 0) {
+      showToast("Não foi possível abrir o paciente do cenário. Volte um passo e tente novamente.");
+      return;
+    }
+    // Espera curta e limitada pela hidratação local (grant já existe em
+    // PetPulseState — só o espelho local de vet-app.html pode estar um
+    // passo atrás por causa da corrida entre o efeito de hidratação e o
+    // de resumeIfPending). Nunca um setTimeout indefinido: no máximo
+    // ~1.2s de tentativas antes de desistir.
+    setTimeout(() => openRealPatientWithRetry(grantId, attemptsLeft - 1), 150);
+  }
+
+  const demoCtx = {
+    goHome: () => goToPage("dashboard"),
+    // Passo "Novo relatório recebido": não cria nada — só confirma que o
+    // grant/relatório reais (criados pelo tutor) já chegaram a
+    // PetPulseState antes de seguir a demo.
+    confirmDemoReport: () => {
+      const refs = window.PetPulseDemo.getRefs();
+      if (!refs.grantId || !refs.reportId) {
+        showToast("Nenhum relatório do cenário ainda — volte ao passo do tutor para compartilhar.");
+        return;
+      }
+      if (!window.PetPulseState) return;
+      const view = window.PetPulseState.getVetView();
+      const grantOk = view.grants.some(g => g.id === refs.grantId);
+      const reportOk = view.reports.some(r => r.id === refs.reportId);
+      if (!grantOk || !reportOk) {
+        showToast("O relatório do cenário ainda não chegou aqui — volte ao passo do tutor.");
+      }
+    },
+    openDemoPatient: () => {
+      const refs = window.PetPulseDemo.getRefs();
+      if (!refs.grantId) {
+        showToast("Nenhum paciente do cenário ainda — volte ao passo do tutor para compartilhar.");
+        return;
+      }
+      openRealPatientWithRetry(refs.grantId, 8);
+    },
+    showDemoAlert: () => { setPatientTab("alerts"); },
+    addDemoNote: () => {
+      setPatientTab("notes");
+      const refs = window.PetPulseDemo.getRefs();
+      if (!refs.grantId || !window.PetPulseState || !window.PetPulseState.privateVet) return;
+
+      if (refs.noteId) {
+        const stillExists = window.PetPulseState.privateVet.getNotes().some(n => n.id === refs.noteId);
+        if (stillExists) return; // já anotado neste cenário — não duplica
+      }
+
+      const text = "Sono aumentado e queda de atividade compatíveis com o cenário observado. Reavaliar em 48h; considerar exames se persistir.";
+      const before = window.PetPulseState.privateVet.getNotes();
+      const created = window.PetPulseState.privateVet.addNote(refs.grantId, stateRef.current.vetUser.id, text);
+      let noteId = created && created.id;
+      if (!noteId) {
+        // addNote não devolveu o objeto criado: localiza com segurança pela
+        // diferença de conjunto antes/depois (mesmo grant + mesmo texto).
+        const beforeIds = new Set(before.map(n => n.id));
+        const fresh = window.PetPulseState.privateVet.getNotes()
+          .find(n => !beforeIds.has(n.id) && n.grantId === refs.grantId && n.text === text);
+        noteId = fresh && fresh.id;
+      }
+      if (noteId) window.PetPulseDemo.setRefs({ noteId: noteId });
+    },
+    // Usa o mesmo handler real do fluxo manual (handleMarkReportReviewed) —
+    // já é idempotente (não duplica shareHistory) e nunca mexe em
+    // report.observation, que não existe no schema.
+    markDemoReviewed: () => {
+      const refs = window.PetPulseDemo.getRefs();
+      if (!refs.reportId) {
+        showToast("Nenhum relatório do cenário ainda — volte ao passo do tutor.");
+        return;
+      }
+      handleMarkReportReviewed(refs.reportId);
+      const message = "Relatório revisado — acompanhe o padrão de sono do Max nas próximas 48 horas.";
+      const current = window.PetPulseState
+        ? window.PetPulseState.getState().reports.find(r => r.id === refs.reportId)
+        : null;
+      if (!current || current.tutorVisibleMessage !== message) {
+        handleSaveTutorMessage(refs.reportId, message);
+      }
+    },
+  };
+  const demo = useDemo("vet", demoCtx);
+
+  // Notas clínicas privadas (Fase 3C-1): usam PetPulseState.privateVet
+  // quando disponível — a atualização local vem de volta pelo hydrate()
+  // acima (persistVetPrivate() notifica os subscribers). Sem
+  // PetPulseState, preserva o comportamento local anterior.
+  function handleAddNote(patientKey, text) {
+    if (!window.PetPulseState || !window.PetPulseState.privateVet) {
+      setState(s => ({
+        ...s,
+        vetNotes: [{ id: `note-${Date.now()}`, patientKey, text, createdAt: new Date().toISOString(), updatedAt: null }, ...s.vetNotes],
+      }));
+      showToast("Anotação adicionada.");
+      return;
+    }
+    window.PetPulseState.privateVet.addNote(patientKey, state.vetUser.id, text);
+    showToast("Anotação adicionada.");
+  }
+  function handleUpdateNote(noteId, text) {
+    if (!window.PetPulseState || !window.PetPulseState.privateVet) {
+      setState(s => ({
+        ...s,
+        vetNotes: s.vetNotes.map(n => n.id === noteId ? { ...n, text, updatedAt: new Date().toISOString() } : n),
+      }));
+      showToast("Anotação atualizada.");
+      return;
+    }
+    window.PetPulseState.privateVet.updateNote(noteId, text);
+    showToast("Anotação atualizada.");
+  }
+  function handleDeleteNote(noteId) {
+    if (!window.PetPulseState || !window.PetPulseState.privateVet) {
+      setState(s => ({ ...s, vetNotes: s.vetNotes.filter(n => n.id !== noteId) }));
+      showToast("Anotação excluída.");
+      return;
+    }
+    window.PetPulseState.privateVet.removeNote(noteId);
+    showToast("Anotação excluída.");
+  }
+
+  // Ciclo de revisão do relatório (Fase 3C-1). reviewStatus/reviewedAt/
+  // tutorVisibleMessage são públicos (pp_shared_v1); a observação interna
+  // é privada (pp_vet_private_v1, via privateVet) e nunca toca o relatório.
+  function handleMarkReportReviewed(reportId) {
+    const now = new Date().toISOString();
+    if (!window.PetPulseState) {
+      let already = false;
+      setState(s => {
+        const report = s.vetShare.reports.find(r => r.id === reportId);
+        if (!report || report.reviewStatus === "reviewed") { already = true; return s; }
+        return {
+          ...s,
+          vetShare: {
+            ...s.vetShare,
+            reports: s.vetShare.reports.map(r => r.id === reportId ? { ...r, reviewStatus: "reviewed", reviewedAt: now } : r),
+          },
+        };
+      });
+      if (!already) showToast("Relatório marcado como revisado.");
+      return;
+    }
+    let skipped = false;
+    window.PetPulseState.setState(shared => {
+      const report = shared.reports.find(r => r.id === reportId);
+      if (!report || report.reviewStatus === "reviewed") { skipped = true; return shared; }
+      const historyEntry = {
+        id: `vh-${Date.now()}`, grantId: report.grantId, action: "reviewed", actorRole: "vet",
+        timestamp: now, summary: "Relatório revisado pela equipe veterinária.",
+      };
+      return {
+        ...shared,
+        reports: shared.reports.map(r => r.id === reportId ? { ...r, reviewStatus: "reviewed", reviewedAt: now } : r),
+        shareHistory: [historyEntry, ...shared.shareHistory],
+      };
+    });
+    if (!skipped) showToast("Relatório marcado como revisado.");
+  }
+
+  function handleSaveTutorMessage(reportId, text) {
+    const value = text.trim() ? text.trim() : null;
+    if (!window.PetPulseState) {
+      setState(s => ({
+        ...s,
+        vetShare: { ...s.vetShare, reports: s.vetShare.reports.map(r => r.id === reportId ? { ...r, tutorVisibleMessage: value } : r) },
+      }));
+      showToast("Mensagem para o tutor salva.");
+      return;
+    }
+    window.PetPulseState.setState(shared => ({
+      ...shared,
+      reports: shared.reports.map(r => r.id === reportId ? { ...r, tutorVisibleMessage: value } : r),
+    }));
+    showToast("Mensagem para o tutor salva.");
+  }
+
+  function handleSaveInternalObservation(reportId, text) {
+    const value = text.trim();
+    if (!window.PetPulseState || !window.PetPulseState.privateVet) {
+      setState(s => {
+        const now = new Date().toISOString();
+        const exists = (s.internalReportObservations || []).some(o => o.reportId === reportId);
+        const internalReportObservations = exists
+          ? s.internalReportObservations.map(o => o.reportId === reportId ? { ...o, vetId: s.vetUser.id, text: value, updatedAt: now } : o)
+          : [{ reportId, vetId: s.vetUser.id, text: value, createdAt: now, updatedAt: null }, ...(s.internalReportObservations || [])];
+        return { ...s, internalReportObservations };
+      });
+      showToast("Observação interna salva.");
+      return;
+    }
+    window.PetPulseState.privateVet.setReportObservation(reportId, state.vetUser.id, value);
+    showToast("Observação interna salva.");
+  }
+
+  function handleRemoveInternalObservation(reportId) {
+    if (!window.PetPulseState || !window.PetPulseState.privateVet) {
+      setState(s => ({ ...s, internalReportObservations: (s.internalReportObservations || []).filter(o => o.reportId !== reportId) }));
+      showToast("Observação interna removida.");
+      return;
+    }
+    window.PetPulseState.privateVet.removeReportObservation(reportId);
+    showToast("Observação interna removida.");
+  }
+
+  const viewingReport = viewingReportId ? state.vetShare.reports.find(r => r.id === viewingReportId) : null;
+
+  function handleMarkAlertReviewed(alertId) {
+    // Alertas "demo-*" (Modo Apresentação) nunca são escritos em
+    // pp_shared_v1 — precisam continuar mutáveis só localmente.
+    const isDemoAlert = alertId.startsWith("demo-");
+    if (window.PetPulseState && !isDemoAlert) {
+      window.PetPulseState.setState(shared => ({
+        ...shared,
+        healthAlerts: shared.healthAlerts.map(a =>
+          a.id === alertId && !a.reviewedByVetAt
+            ? { ...a, reviewedByVetAt: new Date().toISOString() }
+            : a
+        ),
+      }));
+    } else {
+      setState(s => ({
+        ...s,
+        healthAlerts: s.healthAlerts.map(a =>
+          a.id === alertId && !a.reviewedByVetAt
+            ? { ...a, reviewedByVetAt: new Date().toISOString(), isAcknowledged: true }
+            : a
+        ),
+      }));
+    }
+    showToast("Alerta marcado como revisado.");
+  }
+
+  function handleRequestRenewal(grantId) {
+    const now = new Date().toISOString();
+
+    // Sem PetPulseState disponível: comportamento local anterior, intacto.
+    if (!window.PetPulseState) {
+      console.warn("[PetPulse] PetPulseState indisponível — solicitação salva apenas localmente.");
+      setState(s => {
+        const grant = s.vetShare.grants.find(g => g.id === grantId);
+        if (!grant || grant.status === "revoked" || grant.renewalRequestedAt) return s; // idempotente / não permitido para revogado
+        return {
+          ...s,
+          vetShare: {
+            ...s.vetShare,
+            grants: s.vetShare.grants.map(g => g.id === grantId ? { ...g, renewalRequestedAt: now } : g),
+            history: [{
+              id: `vh-${Date.now()}`, action: "renewal_requested", grantId, actorRole: "vet",
+              timestamp: now,
+              summary: `Renovação de acesso solicitada ao tutor.`,
+            }, ...s.vetShare.history],
+          },
+        };
+      });
+      showToast("Solicitação de renovação enviada ao tutor.");
+      return;
+    }
+
+    // Caminho real: idempotente (não duplica histórico se já solicitado)
+    // e bloqueado para acesso revogado — nesse caso o tutor precisa
+    // criar um novo compartilhamento.
+    let skipped = false;
+    window.PetPulseState.setState(shared => {
+      const grant = shared.grants.find(g => g.id === grantId);
+      if (!grant || grant.status === "revoked" || grant.renewalRequestedAt) { skipped = true; return shared; }
+      const historyEntry = {
+        id: `vh-${Date.now()}`, grantId, action: "renewal_requested", actorRole: "vet",
+        timestamp: now, summary: `Renovação de acesso solicitada ao tutor.`,
+      };
+      return {
+        ...shared,
+        grants: shared.grants.map(g => g.id === grantId ? { ...g, renewalRequestedAt: now } : g),
+        shareHistory: [historyEntry, ...shared.shareHistory],
+      };
+    });
+    if (!skipped) showToast("Solicitação de renovação enviada ao tutor.");
+  }
+
+  function goToPatient(patientKey) {
+    setActivePatientKey(patientKey);
+    setPatientTab("summary");
+    setActivePage("patient-detail");
+  }
+  function backToPatients() {
+    setActivePatientKey(null);
+    setActivePage("patients");
+  }
+  function goToPage(pageId) {
+    setActivePatientKey(null);
+    setActivePage(pageId);
+  }
+  function trocarPerfil() {
+    window.location.href = "index.html#/entrar";
+  }
+
+  const pageTitle = activePage === "patient-detail"
+    ? (getPatientRow(state, activePatientKey) || {}).pet?.name || "Paciente"
+    : (NAV_ITEMS.find(n => n.id === activePage) || {}).label || "Dashboard";
+
+  let pageContent;
+  if (activePage === "dashboard") pageContent = <DashboardPage state={state} onOpenPatient={goToPatient} onGoToPage={goToPage}/>;
+  else if (activePage === "patients") pageContent = <PatientsPage state={state} onOpenPatient={goToPatient}/>;
+  else if (activePage === "patient-detail") {
+    const row = getPatientRow(state, activePatientKey);
+    if (!row) pageContent = <PatientsPage state={state} onOpenPatient={goToPatient}/>;
+    else if (isGrantBlocked(row.grant)) pageContent = <BlockedPatientView row={row} onRequestRenewal={handleRequestRenewal} onBack={backToPatients}/>;
+    else {
+      let tabContent = null;
+      if (patientTab === "summary") tabContent = <PatientSummaryTab state={state} row={row}/>;
+      else if (patientTab === "history") tabContent = <PatientHistoryTab state={state}/>;
+      else if (patientTab === "vitals") tabContent = <PatientVitalsTab state={state}/>;
+      else if (patientTab === "alerts") tabContent = <PatientAlertsTab state={state} row={row} onMarkReviewed={handleMarkAlertReviewed}/>;
+      else if (patientTab === "reports") tabContent = (
+        <PatientReportsTab
+          state={state} row={row} viewingReport={viewingReport}
+          onView={r => setViewingReportId(r.id)} onCloseView={() => setViewingReportId(null)}
+          onMarkReviewed={handleMarkReportReviewed} onSaveTutorMessage={handleSaveTutorMessage}
+          onSaveInternalObservation={handleSaveInternalObservation} onRemoveInternalObservation={handleRemoveInternalObservation}
+        />
+      );
+      else if (patientTab === "notes") tabContent = (
+        <PatientNotesTab
+          notes={state.vetNotes.filter(n => n.patientKey === row.patientKey)}
+          onAdd={text => handleAddNote(row.patientKey, text)}
+          onUpdate={handleUpdateNote}
+          onDelete={handleDeleteNote}
+        />
+      );
+      pageContent = (
+        <PatientDetailShell row={row} activeTab={patientTab} onTabChange={setPatientTab} onBack={backToPatients}>
+          {tabContent}
+        </PatientDetailShell>
+      );
+    }
+  }
+  else if (activePage === "alerts") pageContent = <GlobalAlertsPage state={state} onMarkReviewed={handleMarkAlertReviewed}/>;
+  else if (activePage === "reports") pageContent = (
+    <GlobalReportsPage
+      state={state} viewingReport={viewingReport}
+      onView={r => setViewingReportId(r.id)} onCloseView={() => setViewingReportId(null)}
+      onMarkReviewed={handleMarkReportReviewed} onSaveTutorMessage={handleSaveTutorMessage}
+      onSaveInternalObservation={handleSaveInternalObservation} onRemoveInternalObservation={handleRemoveInternalObservation}
+    />
+  );
+  else if (activePage === "access") pageContent = <AccessPage state={state} onRequestRenewal={handleRequestRenewal}/>;
+  else pageContent = <SettingsPage vetUser={state.vetUser}/>;
+
+  return (
+    <>
+    <DemoBar demo={demo}/>
+    <div className="vp-shell">
+      <aside className="vp-sidebar">
+        <div className="vp-sidebar-brand">
+          <img src="assets/logo-wordmark-light.png" alt="Pet Pulse"/>
+          <span className="vp-sidebar-badge vp-sidebar-brand-text">VET</span>
+        </div>
+        <nav className="vp-nav">
+          {NAV_ITEMS.map(item => (
+            <button
+              key={item.id}
+              className={`vp-nav-item ${activePage === item.id || (activePage === "patient-detail" && item.id === "patients") ? "active" : ""}`}
+              onClick={() => goToPage(item.id)}
+            >
+              <item.icon/><span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="vp-nav-footer">
+          <button className="vp-nav-item" onClick={trocarPerfil}>
+            <I.swap/><span>Trocar perfil</span>
+          </button>
+          <ResetDemoDataButton/>
+        </div>
+      </aside>
+
+      <header className="vp-topbar">
+        <div className="vp-topbar-title">{pageTitle}</div>
+        <DemoLauncherButton demo={demo}/>
+        <div className="vp-topbar-user">
+          <span><strong>{state.vetUser.name}</strong> · {state.vetUser.clinicName}</span>
+          <div className="vp-topbar-avatar">{state.vetUser.name.replace("Dra. ", "").replace("Dr. ", "")[0]}</div>
+        </div>
+      </header>
+
+      <main className="vp-main">
+        {pageContent}
+      </main>
+
+      <ToastStack toasts={toasts}/>
+    </div>
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App/>);
+</script>
+</body>
+</html>

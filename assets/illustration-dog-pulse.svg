@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  
+  <rect width="320" height="240" fill="#faf9f5"></rect>
+  
+  <path d="M70 165 C 70 130, 110 115, 150 118 C 195 121, 230 130, 245 155 C 250 170, 245 180, 230 182 L 90 182 C 75 182, 68 175, 70 165 Z" stroke="#cc785c" stroke-width="2.5"></path>
+  
+  <path d="M50 130 C 50 105, 70 90, 95 92 C 120 94, 132 110, 130 130 C 130 145, 120 155, 105 155 L 75 155 C 60 155, 50 145, 50 130 Z" stroke="#cc785c" stroke-width="2.5"></path>
+  
+  <path d="M55 100 C 50 80, 60 70, 75 78 C 80 82, 80 92, 75 100" stroke="#cc785c" stroke-width="2.5"></path>
+  
+  <circle cx="95" cy="120" r="2.5" fill="#141413"></circle>
+  
+  <circle cx="58" cy="135" r="3" fill="#141413"></circle>
+  
+  <path d="M62 142 C 65 148, 72 148, 75 142" stroke="#141413" stroke-width="1.5"></path>
+  
+  <path d="M105 182 L 105 210" stroke="#cc785c" stroke-width="2.5"></path>
+  <path d="M135 182 L 135 210" stroke="#cc785c" stroke-width="2.5"></path>
+  <path d="M200 182 L 200 210" stroke="#cc785c" stroke-width="2.5"></path>
+  <path d="M225 182 L 225 210" stroke="#cc785c" stroke-width="2.5"></path>
+  
+  <path d="M245 150 C 265 140, 275 125, 268 110" stroke="#cc785c" stroke-width="2.5"></path>
+  
+  <path d="M30 60 L 90 60 L 100 45 L 115 80 L 130 50 L 145 60 L 290 60" stroke="#141413" stroke-width="1.5"></path>
+</svg>

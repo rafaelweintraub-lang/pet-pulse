@@ -1,0 +1,377 @@
+/* =========================================================
+   Pet Pulse — Refinement layer (v8)
+   Loads LAST. Premium polish: unified section openings,
+   integrated explanatory text, livelier blocks, richer
+   motion, smarter branding. Additive + targeted overrides.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   0 · MOTION PRIMITIVES (reveal variants used across v8)
+   --------------------------------------------------------- */
+.reveal-l { opacity: 0; transform: translateX(-24px); transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.reveal-l.in { opacity: 1; transform: none; }
+.reveal-r { opacity: 0; transform: translateX(24px); transition: opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.reveal-r.in { opacity: 1; transform: none; }
+.d7{transition-delay:.49s}.d8{transition-delay:.56s}
+
+@keyframes pp-shimmer-x { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+@keyframes pp-travel-dot { 0% { opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pp-rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pp-pop-in { 0% { opacity: 0; transform: scale(.6); } 60% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pp-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-l, .reveal-r { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------------------------------------------------------
+   1 · UNIFIED SECTION OPENING
+   eyebrow → title → short subtitle. One editorial system.
+   --------------------------------------------------------- */
+.pp-shead { max-width: 720px; margin: 0 0 52px; }
+.pp-shead.center { margin-left: auto; margin-right: auto; text-align: center; }
+.pp-shead .pp-h2 { margin-top: 18px; }
+.pp-shead-sub {
+  font-family: var(--f-body); font-size: 17px; line-height: 1.62;
+  color: var(--c-body-strong); margin: 18px 0 0; max-width: 560px; text-wrap: pretty;
+}
+.pp-shead.center .pp-shead-sub { margin-left: auto; margin-right: auto; }
+.pp-shead.on-dark .pp-h2 { color: var(--c-on-dark); }
+.pp-shead.on-dark .pp-h2 em { background: linear-gradient(100deg, var(--c-coral-soft), var(--c-gold-soft)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+.pp-shead.on-dark .pp-shead-sub { color: var(--c-on-dark-soft); }
+.pp-shead.center .pp-shead-sub { max-width: 540px; }
+/* subtle brand underline beneath the eyebrow row */
+.pp-shead .pp-eyebrow { position: relative; }
+
+/* ---------------------------------------------------------
+   2 · THREE LAYERS — livelier, less static
+   --------------------------------------------------------- */
+.pp-layers-head { display: block; }            /* drop old 2-col head */
+.pp-layers-head .aside { display: none; }      /* loose lateral text removed */
+
+/* faint layer-glyph watermark in each card corner (branding) */
+.pp-layer { isolation: isolate; }
+.pp-layer-wm {
+  position: absolute; right: -18px; bottom: -16px; width: 132px; height: 132px;
+  opacity: .05; color: var(--c-navy); pointer-events: none; z-index: 0;
+  transition: opacity .45s, transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.pp-layer:hover .pp-layer-wm { opacity: .09; transform: rotate(-8deg) scale(1.06); }
+.pp-layer > *:not(.pp-layer-wm) { position: relative; z-index: 1; }
+
+/* "ao vivo" pill on each card */
+.pp-layer-live {
+  display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+  margin-bottom: 12px; padding: 5px 11px; border-radius: var(--r-pill);
+  background: var(--c-white); border: 1px solid var(--c-hairline);
+  font-family: var(--f-mono); font-size: 9.5px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--c-muted); box-shadow: var(--sh-sm);
+}
+.pp-layer-live .d { width: 7px; height: 7px; border-radius: 50%; background: var(--c-up); position: relative; flex-shrink: 0; }
+.pp-layer-live .d::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c-up); animation: pp-ring-ping 2.2s ease-out infinite; }
+.pp-layer:nth-child(2) .pp-layer-live .d, .pp-layer:nth-child(2) .pp-layer-live .d::after { background: var(--c-teal); }
+.pp-layer:nth-child(3) .pp-layer-live .d, .pp-layer:nth-child(3) .pp-layer-live .d::after { background: var(--c-gold); }
+
+/* the art tile breathes on hover */
+.pp-layer-art .pp-mini-health,
+.pp-layer-art .pp-mini-map,
+.pp-layer-art .pp-mini-comm { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+.pp-layer:hover .pp-layer-art .pp-mini-health,
+.pp-layer:hover .pp-layer-art .pp-mini-map,
+.pp-layer:hover .pp-layer-art .pp-mini-comm { transform: translateY(-4px); box-shadow: var(--sh-md); }
+
+/* mini health chips lift in a soft cascade on hover */
+.pp-mini-chip { transition: transform .4s cubic-bezier(.2,.7,.2,1), background .3s; }
+.pp-layer:hover .pp-mini-chip { background: var(--c-white); }
+.pp-layer:hover .pp-mini-chip:nth-child(1) { transform: translateY(-2px); transition-delay: .02s; }
+.pp-layer:hover .pp-mini-chip:nth-child(2) { transform: translateY(-2px); transition-delay: .06s; }
+.pp-layer:hover .pp-mini-chip:nth-child(3) { transform: translateY(-2px); transition-delay: .10s; }
+.pp-layer:hover .pp-mini-chip:nth-child(4) { transform: translateY(-2px); transition-delay: .14s; }
+
+/* animated heart in the community mini note */
+.pp-mini-comm .note .heart { animation: pp-heart-beat 2.6s ease-in-out infinite; transform-origin: center; }
+@keyframes pp-heart-beat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.22)} 24%{transform:scale(1)} 36%{transform:scale(1.14)} 48%{transform:scale(1)} }
+
+/* map ping dot in mini chip */
+.pp-mini-map .chip .d { animation: pp-pulse-dot 1.8s ease-in-out infinite; }
+
+/* ---------------------------------------------------------
+   3 · HOW IT WORKS — premium drawn journey
+   --------------------------------------------------------- */
+.pp-how-head { display: block; }
+.pp-how-head .aside { display: none; }
+
+/* travelling pulse dot that runs the line as it draws */
+.pp-journey-line .comet { opacity: 0; fill: var(--c-coral); }
+.pp-journey.in .pp-journey-line .comet { animation: pp-comet-run 2.1s cubic-bezier(.4,.1,.2,1) forwards; }
+@keyframes pp-comet-run { 0%{opacity:0; transform: translateX(0)} 7%{opacity:1} 90%{opacity:1} 100%{opacity:0; transform: translateX(900px)} }
+.pp-journey-line .comet-halo { opacity: 0; fill: rgba(200,118,90,0.28); }
+.pp-journey.in .pp-journey-line .comet-halo { animation: pp-comet-run 2.1s cubic-bezier(.4,.1,.2,1) forwards; }
+
+/* markers light up in sequence after the line reaches them */
+.pp-jstep .pp-jmarker { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, color .45s, border-color .45s; }
+.pp-journey.in .pp-jstep:nth-child(1) .pp-jmarker { animation: pp-marker-lit .7s ease both; animation-delay: .25s; }
+.pp-journey.in .pp-jstep:nth-child(2) .pp-jmarker { animation: pp-marker-lit .7s ease both; animation-delay: .8s; }
+.pp-journey.in .pp-jstep:nth-child(3) .pp-jmarker { animation: pp-marker-lit .7s ease both; animation-delay: 1.35s; }
+.pp-journey.in .pp-jstep:nth-child(4) .pp-jmarker { animation: pp-marker-lit .7s ease both; animation-delay: 1.85s; }
+@keyframes pp-marker-lit {
+  0% { color: var(--c-navy); border-color: var(--c-hairline); }
+  35% { color: var(--c-teal); border-color: var(--c-teal); box-shadow: 0 0 0 7px var(--c-canvas-2), 0 16px 34px -10px rgba(47,159,179,0.55); transform: translateY(-3px) scale(1.05); }
+  100% { color: var(--c-navy); border-color: var(--c-hairline); box-shadow: 0 0 0 7px var(--c-canvas-2), var(--sh-sm); transform: none; }
+}
+
+/* journey cards get a subtle live accent + smoother hover */
+.pp-jcard { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s; }
+.pp-jstep:hover .pp-jcard { border-color: rgba(47,159,179,0.3); }
+.pp-jc-collar .lbl b { position: relative; }
+.pp-jc-vitals .pp-jc-tile { transition: transform .35s cubic-bezier(.2,.7,.2,1), background .3s; }
+.pp-jstep:hover .pp-jc-vitals .pp-jc-tile { background: var(--c-card-2); }
+.pp-jstep:hover .pp-jc-vitals .pp-jc-tile:nth-child(1) { transform: translateY(-2px); }
+.pp-jstep:hover .pp-jc-vitals .pp-jc-tile:nth-child(2) { transform: translateY(-2px); transition-delay:.04s; }
+.pp-jstep:hover .pp-jc-vitals .pp-jc-tile:nth-child(3) { transform: translateY(-2px); transition-delay:.08s; }
+.pp-jstep:hover .pp-jc-vitals .pp-jc-tile:nth-child(4) { transform: translateY(-2px); transition-delay:.12s; }
+/* live dot on the comm journey card */
+.pp-jc-comm .lbl b { color: var(--c-teal); }
+
+/* ---------------------------------------------------------
+   4 · APP — fewer, smarter overlays + smoother screen swap
+   --------------------------------------------------------- */
+.pp-app-head { margin-bottom: 50px; }
+/* third ambient chip removed in markup; keep two, reposition cleanly */
+.pp-amb { animation: pp-bob 7s ease-in-out infinite; }
+.pp-amb-1 { top: 64px; left: -34px; }
+.pp-amb-2 { bottom: 110px; right: -34px; top: auto; }
+.pp-amb .l2 { transition: opacity .35s; }
+/* per-tab content swap: chips remount (key) and rise in */
+.pp-amb-1 { animation: pp-bob 7s ease-in-out infinite, pp-rise-in .5s ease both; }
+.pp-amb-2 { animation: pp-bob 7s ease-in-out infinite, pp-rise-in .5s ease .06s both; }
+/* contextual icon tints (override positional colors) */
+.pp-amb.amb-teal .ic  { background: rgba(47,159,179,0.22); color: var(--c-teal-soft); }
+.pp-amb.amb-coral .ic { background: rgba(200,118,90,0.24); color: var(--c-coral-soft); }
+.pp-amb.amb-gold .ic  { background: rgba(194,160,74,0.24); color: var(--c-gold-soft); }
+.pp-amb.amb-green .ic { background: rgba(78,168,130,0.22); color: #7fd0a6; }
+
+/* smoother per-screen entrance inside app phone */
+.pp-app-phonewrap .pp-screen-enter { animation: pp-screen-in .55s cubic-bezier(.2,.7,.2,1) both; }
+
+/* active-tab marker glow accent */
+.pp-tab.on .ic { animation: pp-pop-in .45s cubic-bezier(.2,.7,.2,1); }
+
+/* ---------------------------------------------------------
+   5 · COMMUNITY — restructured for clear hierarchy
+   Left: heading + subtitle + phone · Right: hero + support
+   --------------------------------------------------------- */
+.pp-comm-stage { grid-template-columns: 384px 1fr; gap: 44px; align-items: start; }
+.pp-comm-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }
+.pp-comm-intro .pp-h2 { margin-top: 16px; }
+.pp-comm-intro .pp-shead-sub { margin-top: 14px; font-size: 15.5px; max-width: 380px; }
+.pp-comm-phone { min-height: 0; padding-top: 8px; }
+
+.pp-comm-main { display: flex; flex-direction: column; gap: 16px; }
+
+/* DOMINANT check-in — elevated, larger, clearly the lead */
+.pp-cm-checkin { padding: 24px; border-radius: var(--r-2xl); box-shadow: var(--sh-md); border-color: var(--c-hairline); }
+.pp-cm-checkin::before {
+  content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 3px;
+  border-radius: 3px; background: linear-gradient(var(--c-coral), var(--c-gold)); opacity: .9;
+}
+.pp-cm-checkin { position: relative; }
+.pp-cm-checkin .moment { grid-template-columns: 172px 1fr; gap: 22px; }
+.pp-cm-checkin .hd .who .n { font-size: 21px; }
+
+/* support grid — 2 columns, visually lighter so they recede */
+.pp-comm-support { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pp-comm-support .pp-cm-card { min-height: 188px; background: var(--c-card); border-color: var(--c-hairline-2); box-shadow: none; }
+.pp-comm-support .pp-cm-card h4 { font-size: 20px; }
+.pp-comm-support .pp-cm-card:hover { background: var(--c-white); box-shadow: var(--sh-md); }
+/* keep the coral meetup card as the one accented support card */
+.pp-comm-support .pp-cm-event { background: linear-gradient(155deg, var(--c-coral), var(--c-coral-deep)); border-color: transparent; }
+.pp-comm-support .pp-cm-event:hover { background: linear-gradient(155deg, var(--c-coral), var(--c-coral-deep)); }
+.pp-comm-support .pp-cm-event h4 { font-size: 20px; }
+
+/* lighter card icons to support hierarchy */
+.pp-comm-support .pp-cm-card .ic { width: 38px; height: 38px; border-radius: 12px; }
+.pp-comm-support .pp-cm-card .ic svg { width: 17px; height: 17px; }
+
+/* safety strip a touch more integrated (brand navy lead) */
+.pp-cm-safety { margin-top: 26px; }
+
+@media (max-width: 1100px) {
+  .pp-comm-stage { grid-template-columns: 1fr; gap: 40px; }
+  .pp-comm-aside { position: static; }
+  .pp-comm-intro { max-width: 620px; }
+  .pp-comm-intro .pp-shead-sub { max-width: 560px; }
+  .pp-comm-phone { display: flex; justify-content: center; }
+}
+@media (max-width: 720px) {
+  .pp-comm-support { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------
+   6 · WAITLIST — tighter integration + microinteractions
+   --------------------------------------------------------- */
+/* connector pulse tying the form block to the kit card */
+.pp-wait-bridge { display: flex; justify-content: center; margin: 40px 0 -6px; color: var(--c-gold); opacity: .55; }
+.pp-wait-bridge svg { height: 16px; }
+
+.pp-starter { transition: box-shadow .5s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.pp-starter:hover { box-shadow: var(--sh-lg); }
+/* form field: icon + ring react to focus */
+.pp-wait-form .field svg { transition: color .25s, transform .25s; }
+.pp-wait-form.focus .field svg { color: var(--c-teal); transform: scale(1.1); }
+.pp-wait-form button { transition: transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .25s; }
+/* benefit items reveal in a soft cascade */
+.pp-starter-list li { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.pp-starter.in .pp-starter-list li { opacity: 1; transform: none; }
+.pp-starter.in .pp-starter-list li:nth-child(1){transition-delay:.05s}
+.pp-starter.in .pp-starter-list li:nth-child(2){transition-delay:.10s}
+.pp-starter.in .pp-starter-list li:nth-child(3){transition-delay:.15s}
+.pp-starter.in .pp-starter-list li:nth-child(4){transition-delay:.20s}
+.pp-starter.in .pp-starter-list li:nth-child(5){transition-delay:.25s}
+.pp-starter.in .pp-starter-list li:nth-child(6){transition-delay:.30s}
+.pp-starter.in .pp-starter-list li:nth-child(7){transition-delay:.35s}
+.pp-starter.in .pp-starter-list li:nth-child(8){transition-delay:.40s}
+.pp-starter-list li .chk { transition: transform .3s cubic-bezier(.2,.7,.2,1), background .3s, color .3s; }
+.pp-starter-list li:hover .chk { transform: scale(1.15); background: var(--c-teal); color: #fff; }
+/* reinforce primary CTA inside kit */
+.pp-starter-cta .btn-navy { box-shadow: var(--sh-md); }
+.pp-starter-cta .btn-navy:hover { box-shadow: 0 22px 48px -18px rgba(20,51,78,0.5); }
+
+/* ---------------------------------------------------------
+   7 · VETERINARIANS — livelier portal
+   --------------------------------------------------------- */
+.pp-portal { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; }
+.pp-portal:hover { transform: translateY(-4px); box-shadow: 0 36px 80px -26px rgba(16,30,48,0.34); }
+/* syncing shimmer sweep across the portal header */
+.pp-portal-top { position: relative; overflow: hidden; }
+.pp-portal-top::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(116,198,207,0.12), transparent);
+  transform: translateX(-130%); animation: pp-shimmer-x 5.5s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+/* portal tiles rise in a cascade + lift on hover */
+.pp-portal-tile { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .4s; }
+.pp-portal-summary .pp-portal-tile { opacity: 0; transform: translateY(10px); }
+.reveal-scale.in .pp-portal-summary .pp-portal-tile { animation: pp-rise-in .55s cubic-bezier(.2,.7,.2,1) both; }
+.reveal-scale.in .pp-portal-tile:nth-child(1){animation-delay:.30s}
+.reveal-scale.in .pp-portal-tile:nth-child(2){animation-delay:.38s}
+.reveal-scale.in .pp-portal-tile:nth-child(3){animation-delay:.46s}
+.reveal-scale.in .pp-portal-tile:nth-child(4){animation-delay:.54s}
+.reveal-scale.in .pp-portal-tile:nth-child(5){animation-delay:.62s}
+.reveal-scale.in .pp-portal-tile:nth-child(6){animation-delay:.70s}
+.pp-portal-tile:hover { transform: translateY(-3px); box-shadow: var(--sh-sm); border-color: rgba(47,159,179,0.3); }
+/* alert pulse */
+.pp-portal-alert .ic { animation: pp-bob 4s ease-in-out infinite; }
+.pp-portal-float { animation: pp-float-soft 7s ease-in-out infinite; }
+
+/* ---------------------------------------------------------
+   8 · BRANDING — recurring pulse-line section dividers
+   --------------------------------------------------------- */
+.pp-brand-rule { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--c-gold); opacity: .5; }
+.pp-brand-rule .ln { height: 1px; flex: 1; max-width: 120px; background: linear-gradient(90deg, transparent, var(--c-hairline)); }
+.pp-brand-rule .ln.r { background: linear-gradient(270deg, transparent, var(--c-hairline)); }
+.pp-brand-rule svg { height: 14px; }
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+@media (max-width: 980px) {
+  .pp-shead { margin-bottom: 38px; }
+  .pp-layers-head .aside, .pp-how-head .aside { display: none; }
+}
+
+/* =========================================================
+   v9 · SENIOR REFINEMENT LAYER
+   Loads after everything above. Targeted, additive polish:
+   livelier hero, drawn heartbeat rail, animated vet status.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   9 · HERO — floating chips enter, then float; live badge glow
+   --------------------------------------------------------- */
+/* wrapper owns position + one-time entrance (reveal-scale);
+   inner .pp-hero-chip owns the perpetual float — clean handoff */
+.pp-hero-chip-wrap { position: absolute; z-index: 4; }
+.pp-hero-chip-wrap.c-score { top: 74px; left: -34px; }
+.pp-hero-chip-wrap.c-loc { bottom: 150px; right: -30px; }
+/* neutralise the legacy absolute positioning on the inner chip */
+.pp-hero-stage .pp-hero-chip.c-score,
+.pp-hero-stage .pp-hero-chip.c-loc { position: static; top: auto; left: auto; right: auto; bottom: auto; }
+
+/* the location chip gets a soft terracotta glow pulse + float */
+.pp-hero-stage .pp-hero-chip.c-loc {
+  animation: pp-float-soft 7s ease-in-out infinite -3.5s, pp-loc-glow 3.4s ease-in-out infinite;
+}
+@keyframes pp-loc-glow {
+  0%, 100% { box-shadow: var(--sh-md), 0 0 0 1px rgba(200,118,90,0); }
+  50%      { box-shadow: var(--sh-md), 0 0 24px 1px rgba(200,118,90,0.30); }
+}
+/* stronger ping on the live dot */
+.pp-hero-chip.c-loc .live-dot { box-shadow: 0 0 0 3px rgba(47,159,179,0.16); }
+
+/* count-up score sits on the display face cleanly */
+.pp-hero-chip.c-score .l2 { font-variant-numeric: tabular-nums; }
+
+/* background line-art drifts — quiet, premium motion */
+.pp-hero-atmo .watermark { animation: pp-drift 22s ease-in-out infinite; transform-origin: center; }
+.pp-hero-atmo .glow-a { animation: pp-glow 9s ease-in-out infinite; }
+.pp-hero-atmo .glow-b { animation: pp-glow 12s ease-in-out infinite reverse; }
+.pp-hero-atmo .grid-dots { animation: pp-drift-dots 26s ease-in-out infinite; }
+@keyframes pp-drift { 0%,100% { transform: translate(0,0) rotate(0); } 50% { transform: translate(-16px,12px) rotate(-2deg); } }
+@keyframes pp-drift-dots { 0%,100% { transform: translate(0,0); } 50% { transform: translate(10px,-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-hero-stage .pp-hero-chip.c-loc,
+  .pp-hero-atmo .watermark, .pp-hero-atmo .glow-a,
+  .pp-hero-atmo .glow-b, .pp-hero-atmo .grid-dots { animation: none !important; }
+}
+
+/* ---------------------------------------------------------
+   10 · THREE LAYERS — heartbeat rail draws itself on scroll
+   pathLength={1} on the PulseLine path normalises the dash.
+   --------------------------------------------------------- */
+.pp-layers-rail svg path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pp-layers-rail.in svg path { animation: pp-rail-draw 2s cubic-bezier(.4,.1,.2,1) .15s forwards; }
+@keyframes pp-rail-draw { to { stroke-dashoffset: 0; } }
+/* a travelling spark rides the rail as it draws (connective tissue) */
+.pp-layers-rail { overflow: visible; }
+.pp-layers-rail::after {
+  content: ""; position: absolute; top: 50%; left: 0; width: 9px; height: 9px;
+  margin-top: -4.5px; border-radius: 50%; background: var(--c-gold);
+  box-shadow: 0 0 0 4px rgba(194,160,74,0.22); opacity: 0;
+}
+.pp-layers-rail.in::after { animation: pp-rail-spark 2s cubic-bezier(.4,.1,.2,1) .15s forwards; }
+@keyframes pp-rail-spark { 0% { opacity: 0; left: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; left: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .pp-layers-rail svg path { stroke-dashoffset: 0; }
+  .pp-layers-rail::after { display: none; }
+}
+
+/* ---------------------------------------------------------
+   11 · VETERINARIANS — status chips come alive
+   "Ativo" · "Sincronizado" · "Acesso seguro 7 dias"
+   --------------------------------------------------------- */
+/* Ativo — expanding ring behind the live dot */
+.pp-portal-top .badge .d { position: relative; }
+.pp-portal-top .badge .d::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--c-up); animation: pp-ring-ping 2s ease-out infinite;
+}
+/* Acesso seguro (pf1) — soft secure-shield pulse */
+.pp-portal-float .ic { position: relative; }
+.pp-portal-float.pf1 .ic::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 11px;
+  box-shadow: 0 0 0 0 rgba(47,159,179,0.4); animation: pp-secure-ping 2.8s ease-out infinite;
+}
+@keyframes pp-secure-ping { 0% { box-shadow: 0 0 0 0 rgba(47,159,179,0.38); } 70%, 100% { box-shadow: 0 0 0 9px rgba(47,159,179,0); } }
+/* Sincronizado (pf2) — quietly rotating sync ring */
+.pp-portal-float.pf2 .ic::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 12px;
+  border: 1.4px dashed var(--c-up); opacity: .5; animation: pp-spin 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-portal-top .badge .d::before,
+  .pp-portal-float.pf1 .ic::after,
+  .pp-portal-float.pf2 .ic::after { animation: none !important; }
+}

@@ -1,0 +1,156 @@
+/* =========================================================
+   Pet Pulse — v12 layer (loads LAST)
+   "Hackathon winner" pass: deeper navy app stage, livelier
+   community, real premium motion (parallax, cascade, bursts).
+   Surgical — builds on v6→v11, never replaces identity.
+   ========================================================= */
+
+/* ---------- parallax base (kept GPU-cheap) ---------- */
+[data-tilt], [data-parallax] { will-change: transform; }
+
+/* =========================================================
+   1 · BLUE APP SECTION — the "wow"
+   ========================================================= */
+.pp-app { isolation: isolate; }
+
+/* drifting aurora + brand pulse motif behind everything */
+.pp-app-atmo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.pp-app-atmo .aurora { position: absolute; border-radius: 50%; filter: blur(64px); opacity: .72; }
+.pp-app-atmo .aurora.a { width: 760px; height: 760px; top: -260px; right: -180px;
+  background: radial-gradient(circle at 50% 50%, rgba(47,159,179,0.36), transparent 64%);
+  animation: pp-aurora-a 18s ease-in-out infinite; }
+.pp-app-atmo .aurora.b { width: 680px; height: 680px; bottom: -280px; left: -160px;
+  background: radial-gradient(circle at 50% 50%, rgba(200,118,90,0.26), transparent 64%);
+  animation: pp-aurora-b 22s ease-in-out infinite; }
+@keyframes pp-aurora-a { 0%,100%{ transform: translate3d(0,0,0) scale(1) } 50%{ transform: translate3d(-50px,40px,0) scale(1.12) } }
+@keyframes pp-aurora-b { 0%,100%{ transform: translate3d(0,0,0) scale(1) } 50%{ transform: translate3d(60px,-40px,0) scale(1.14) } }
+
+.pp-app-pulse { position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 80px; transform: translateY(-50%); opacity: .5; }
+.pp-app-pulse path { fill: none; stroke: rgba(116,198,207,0.45); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 14 1200; animation: pp-pulse-run 5.5s linear infinite; filter: drop-shadow(0 0 6px rgba(116,198,207,0.6)); }
+@keyframes pp-pulse-run { to { stroke-dashoffset: -1214; } }
+
+/* tabs: stronger "live control" affordance */
+.pp-tab .pp-tab-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  font-family: var(--f-body); font-size: 9.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;
+  color: var(--c-teal-soft); padding: 4px 9px; border-radius: var(--r-pill);
+  background: rgba(47,159,179,0.16); border: 1px solid rgba(116,198,207,0.32); animation: pp-fade-up .4s ease both; }
+.pp-tab .pp-tab-live .d { width: 6px; height: 6px; border-radius: 50%; background: var(--c-teal-soft); position: relative; }
+.pp-tab .pp-tab-live .d::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c-teal-soft); animation: pp-ring-ping 1.8s ease-out infinite; }
+.pp-tab.on { transform: translateX(0) scale(1.015); }
+.pp-tabcol.right .pp-tab.on { transform: scale(1.015); }
+.pp-tab.on .ic { box-shadow: 0 10px 24px -8px rgba(47,159,179,0.9), 0 0 0 1px rgba(116,198,207,0.4); }
+.pp-tab.on .ic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 22px 2px rgba(116,198,207,0.45); }
+.pp-tab .ic { position: relative; }
+
+/* phone pedestal — depth + reflected light on the navy floor */
+.pp-app-pedestal { position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%);
+  width: 300px; height: 70px; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(closest-side, rgba(116,198,207,0.28), rgba(116,198,207,0) 72%);
+  filter: blur(8px); animation: pp-glow 5.5s ease-in-out infinite; }
+.pp-app-phonewrap .pp-phone { box-shadow: 0 60px 120px -34px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06), 0 24px 60px -18px rgba(47,159,179,0.34); }
+
+/* ambient chips: value pop when the tab changes (key remount triggers anim) */
+.pp-amb { animation: pp-amb-pop .5s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes pp-amb-pop { 0%{ opacity:0; transform: translateY(8px) scale(.92) } 60%{ opacity:1 } 100%{ opacity:1; transform: none } }
+.pp-amb .l2 { transition: color .3s; }
+
+/* foot: live status line + segmented dots */
+.pp-app-foot { flex-direction: column; gap: 16px; }
+.pp-app-foot .dots { display: flex; align-items: center; gap: 10px; }
+.pp-app-now { display: inline-flex; align-items: center; gap: 9px; font-family: var(--f-body);
+  font-size: 12.5px; font-weight: 500; letter-spacing: .2px; color: var(--c-on-dark-soft); }
+.pp-app-now .d { width: 8px; height: 8px; border-radius: 50%; background: var(--c-teal-soft); position: relative; flex-shrink: 0; }
+.pp-app-now .d::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c-teal-soft); animation: pp-ring-ping 2s ease-out infinite; }
+
+/* richer screen swap: subtle highlight wipe on entry */
+.pp-app-phonewrap .pp-phone-screen.pp-screen-enter::after {
+  content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 38%, rgba(116,198,207,0.16) 50%, transparent 62%);
+  transform: translateX(-120%); animation: pp-screen-sheen .65s cubic-bezier(.2,.7,.2,1) .05s both; }
+@keyframes pp-screen-sheen { to { transform: translateX(120%); } }
+
+/* =========================================================
+   2 · COMMUNITY — alive & social
+   ========================================================= */
+
+/* live counter — gentle count drift with a pop */
+.pp-livecount { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 600; color: inherit; transition: transform .2s; }
+.pp-livecount.pop { animation: pp-count-pop .42s cubic-bezier(.2,1.5,.4,1); color: var(--c-coral); }
+@keyframes pp-count-pop { 0%{ transform: scale(1) } 45%{ transform: scale(1.28) } 100%{ transform: scale(1) } }
+.ppx-live-pill .pp-livecount { color: var(--c-coral-deep); }
+
+/* reaction burst — floating hearts from the like button */
+.pp-cm-checkin .acts { position: relative; }
+.pp-burst-bit { position: absolute; right: 24px; bottom: 8px; width: 18px; height: 18px; color: var(--c-coral);
+  pointer-events: none; z-index: 20; opacity: 0; animation: pp-burst 1s cubic-bezier(.25,.6,.3,1) forwards; }
+.pp-burst-bit svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 4px rgba(200,118,90,0.4)); }
+@keyframes pp-burst {
+  0%   { opacity: 0; transform: translate(0,0) scale(.4) rotate(0); }
+  18%  { opacity: 1; transform: translate(calc(var(--dx) * .3), -14px) scale(1.05) rotate(var(--rot)); }
+  100% { opacity: 0; transform: translate(var(--dx), -70px) scale(.7) rotate(var(--rot)); }
+}
+
+/* live ticker in the rows header */
+.ppx-rows .cap { padding-top: 12px; padding-bottom: 12px; }
+.pp-ticker { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; text-transform: none; letter-spacing: normal; }
+.pp-ticker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c-up); position: relative; flex-shrink: 0; }
+.pp-ticker .dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--c-up); animation: pp-ring-ping 2s ease-out infinite; }
+.pp-ticker-track { position: relative; flex: 1; height: 18px; overflow: hidden; }
+.pp-ticker-item { position: absolute; inset: 0; display: flex; align-items: center; white-space: nowrap;
+  font-family: var(--f-body); font-size: 12.5px; font-weight: 500; color: var(--c-body); text-transform: none; letter-spacing: .1px;
+  opacity: 0; transform: translateY(100%); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.pp-ticker-item.on { opacity: 1; transform: translateY(0); }
+.pp-ticker-item b { font-weight: 700; color: var(--c-ink); }
+
+/* cascade — rows enter one after another when the panel reveals */
+.ppx-cascade.in .ppx-row { animation: pp-row-in .55s cubic-bezier(.2,.7,.2,1) both; }
+.ppx-cascade.in .ppx-row:nth-child(2) { animation-delay: .10s; }
+.ppx-cascade.in .ppx-row:nth-child(3) { animation-delay: .20s; }
+.ppx-cascade.in .ppx-row:nth-child(4) { animation-delay: .30s; }
+.ppx-cascade.in .ppx-row:nth-child(5) { animation-delay: .40s; }
+@keyframes pp-row-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* check-in becomes clearly the protagonist + warmer life */
+.ppx-checkin .badge { position: relative; overflow: hidden; }
+.ppx-checkin .badge::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.45) 50%, transparent 65%);
+  transform: translateX(-130%); animation: pp-badge-sheen 4.5s ease-in-out infinite 1s; }
+@keyframes pp-badge-sheen { 0%,70%{ transform: translateX(-130%) } 85%,100%{ transform: translateX(130%) } }
+.pp-cm-checkin .acts .act-like { transition: border-color .2s, color .2s, background .2s, transform .15s; }
+.pp-cm-checkin .acts .act-like:active { transform: scale(.94); }
+
+/* pulsing reward badges (staggered) */
+.ppx-row .bdgs .bdg { animation: pp-badge-breathe 3s ease-in-out infinite; }
+.ppx-row .bdgs .bdg:nth-child(2) { animation-delay: .4s; }
+.ppx-row .bdgs .bdg:nth-child(3) { animation-delay: .8s; }
+@keyframes pp-badge-breathe { 0%,100%{ transform: translateY(0); box-shadow: var(--sh-sm); } 50%{ transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(20,30,40,0.4); } }
+
+/* compatibility pill + challenge ring get a touch more presence on hover */
+.ppx-row:hover .pill.p-teal { background: rgba(47,159,179,0.16); }
+
+/* =========================================================
+   3 · HERO — livelier protagonist
+   ========================================================= */
+/* phone reads as the hero: deepen shadow, add a soft ground glow */
+.pp-hero-stage .pp-phone { box-shadow: 0 50px 100px -30px rgba(12,24,38,0.5), 0 14px 34px -14px rgba(47,159,179,0.28), inset 0 0 0 1.5px rgba(255,255,255,0.06); }
+.pp-hero-stage::after { content: ""; position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%);
+  width: 280px; height: 60px; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(closest-side, rgba(47,159,179,0.22), transparent 72%); filter: blur(6px);
+  animation: pp-glow 6s ease-in-out infinite; }
+
+/* CTA: premium press + slightly stronger lift */
+.btn-primary:active { transform: translateY(0) scale(.98); box-shadow: 0 10px 24px -12px rgba(168,87,64,0.5); }
+
+/* =========================================================
+   Reduced motion — quiet everything new
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .pp-app-atmo .aurora, .pp-app-pulse path, .pp-app-pedestal, .pp-app-now .d::after,
+  .pp-tab .pp-tab-live .d::after, .pp-amb, .pp-livecount.pop, .pp-burst-bit,
+  .ppx-checkin .badge::after, .ppx-row .bdgs .bdg, .pp-hero-stage::after,
+  .pp-app-phonewrap .pp-phone-screen.pp-screen-enter::after { animation: none !important; }
+  .pp-ticker-item { transition: none; }
+  [data-tilt], [data-parallax] { transform: none !important; }
+  .ppx-cascade.in .ppx-row { animation: none !important; opacity: 1; transform: none; }
+}
